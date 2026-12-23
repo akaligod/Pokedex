@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="icon-192.png">
 <title>Galar and Paldea Pokédex</title>
 <style>
 :root{--a:#1678c8;--ink:#eef4fb;--steel:linear-gradient(160deg,#f4f7fa,#9aa6b4 45%,#dfe5ec 60%,#798695)}
@@ -174,4 +177,5 @@ document.querySelector('.sel')?.classList.remove('sel');b.classList.add('sel');
 const now=Date.now();if(e.detail===0||(last.b===b&&now-last.t<450)){last={};show(b.dataset.s)}else last={b,t:now}};
 $('detail').onclose=()=>token++;
 setGame();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body></html>

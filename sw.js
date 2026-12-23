@@ -1,0 +1,8 @@
+const C='dex-v1',SHELL=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
+const own=new URL(r.url).origin===location.origin,data=/pokeapi\.co|raw\.githubusercontent\.com/.test(r.url);
+if(!own&&!data)return;
+const net=()=>fetch(r).then(res=>{if(res.ok||res.type==='opaque'){const copy=res.clone();e.waitUntil(caches.open(C).then(c=>c.put(r,copy)))}return res});
+e.respondWith(own?net().catch(()=>caches.match(r,{ignoreSearch:true})):caches.match(r).then(h=>h||net()))});
