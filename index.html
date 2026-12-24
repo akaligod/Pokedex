@@ -253,6 +253,9 @@ dialog[open]>.card{animation:rise35 .28s cubic-bezier(.2,.8,.2,1)}
 #cmp input{width:100%;box-sizing:border-box}
 #cmp table{width:100%;text-align:center}#cmp .win{color:#7dff9b;font-weight:800}
 .tile .mark{font-style:normal;font-size:.7rem;color:#f7e08a}
+/* long names: buttons grow to fit their text */
+.swipenav button,.forms button,#cmp button,#teambody button,#sug button,#detail .evo button{height:auto!important;min-height:36px;max-height:none!important;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+.swipenav{align-items:stretch}#detail .swipenav button{min-width:0}
 </style></head><body>
 <header><div class="bar"><span class="lens"></span><h1>Pokédex Ultra</h1></div>
 <div class="bar"><select id="game" aria-label="Game"><option value="sword">Sword + DLC</option><option value="violet">Violet + DLC</option></select>
