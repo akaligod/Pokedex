@@ -108,6 +108,14 @@ dialog option{background:#1d1c19;color:#f1dca7}
 .acts{display:flex;gap:12px;margin:14px 0}
 #form{display:block;width:100%;margin:0 0 14px}
 .member button{margin-left:auto}
+#prog{display:flex;flex-direction:column;gap:6px;margin:0 2px 18px;font-size:.85rem;letter-spacing:.03em;color:#f7e08a}
+#prog progress{-webkit-appearance:none;appearance:none;display:block;width:100%;height:9px;border:1px solid #b98a24;border-radius:9px;overflow:hidden;background:#0c0c0c;box-shadow:0 0 9px 1px #ffcc4459}
+#prog progress::-webkit-progress-bar{background:#0c0c0c}
+#prog progress::-webkit-progress-value{background:linear-gradient(90deg,#8a641a,#d8ae45 55%,#fff3b8);border-radius:9px;transition:width .4s}
+#prog progress::-moz-progress-bar{background:linear-gradient(90deg,#8a641a,#d8ae45 55%,#fff3b8);border-radius:9px}
+.ev p{font-weight:400;margin:6px 0}.ev th,.ev td{padding:4px 2px}.ev input{width:100%;min-width:0;padding:4px;font-size:.85rem;text-align:center}
+.ev td input{max-width:64px}.ev .opts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.ev .opts input{width:64px;flex:none}.ev select{padding:5px 8px;font-size:.85rem}
+.ev .over{color:#b00020;font-weight:700}
 </style></head><body>
 <header><div class="bar"><span class="lens"></span><h1>Galar and Paldea Pokédex</h1></div>
 <div class="bar"><select id="game" aria-label="Game"><option value="sword">Sword + DLC</option><option value="violet">Violet + DLC</option></select>
@@ -282,10 +290,34 @@ if(tank){up=def;nature=def==='defense'?(phys?'Impish':'Bold'):(phys?'Careful':'C
 else if(v.speed>=80){up='speed';nature=phys?'Jolly':'Timid'}
 else{up=atk;nature=phys?'Adamant':'Modest'}
 return `<h3>Role</h3><span class="type glow" style="--t:${SM[atk][2]}">${SM[atk][1]} ${phys?'Physical':'Special'} attacker</span><span class="type glow" style="--t:${SM[def][2]}">${SM[def][1]} ${def==='defense'?'Physical':'Special'} defender</span><h3>Suggested nature: ${nature}</h3>${stat(up,'▲ ')}${stat(down,'▼ ')}<p><small>Based on base stats.</small></p>`}
+// EVs and IVs: best spread is worked out from base stats, the same way as the nature above
+const NAT={Adamant:['attack','special-attack'],Modest:['special-attack','attack'],Jolly:['speed','special-attack'],Timid:['speed','attack'],Impish:['defense','special-attack'],Bold:['defense','attack'],Careful:['special-defense','special-attack'],Calm:['special-defense','attack'],Neutral:[]};
+function best(p){const v=Object.fromEntries(p.stats.map(x=>[x.stat.name,x.base_stat]));
+const phys=v.attack>=v['special-attack'],atk=phys?'attack':'special-attack',def=v.defense>=v['special-defense']?'defense':'special-defense',other=def==='defense'?'special-defense':'defense';
+const tank=(v.hp+v.defense+v['special-defense'])/3>(v[atk]+v.speed)/2,fast=v.speed>=80;
+const nature=tank?(def==='defense'?(phys?'Impish':'Bold'):(phys?'Careful':'Calm')):fast?(phys?'Jolly':'Timid'):(phys?'Adamant':'Modest');
+const ev={hp:0,attack:0,defense:0,'special-attack':0,'special-defense':0,speed:0},iv={};
+if(tank){ev.hp=252;ev[def]=252;ev[other]=4}else if(fast){ev[atk]=252;ev.speed=252;ev.hp=4}else{ev.hp=252;ev[atk]=252;ev[def]=4}
+for(const k in ev)iv[k]=31;if(!phys)iv.attack=0;
+return {nature,ev,iv,phys}}
+function calc(k,base,iv,ev,lv,nature,name){if(k==='hp'&&name==='shedinja')return 1;
+const n=Math.floor((2*base+iv+Math.floor(ev/4))*lv/100);if(k==='hp')return n+lv+10;
+const [up,down]=NAT[nature];return Math.floor((n+5)*(k===up?110:k===down?90:100)/100)}
+function evBox(p){const b=best(p),list=Object.entries(b.ev).filter(x=>x[1]).map(([k,n])=>n+' '+SM[k][0]).join(', ');
+return `<div class="box ev"><h3>EVs and IVs</h3><p><b>IVs</b> (0 to 31) are fixed at birth, though Hyper Training can max them for battle. <b>EVs</b> are earned by training: up to 252 per stat and 510 in total. Every 4 EVs add 1 point at level 100.</p>
+<p><b>Best EVs:</b> ${list}<br><b>Best IVs:</b> ${b.phys?'31 in every stat':'31 in every stat, 0 Attack'}<br><b>Nature:</b> ${b.nature}</p><p><small>Suggested from base stats, not competitive usage data.</small></p>
+<div class="opts"><label>Level <input class="lv" type="number" inputmode="numeric" min="1" max="100" value="100"></label><select class="nat" aria-label="Nature">${Object.keys(NAT).map(n=>`<option ${n===b.nature?'selected':''}>${n}</option>`).join('')}</select><button type="button" class="reset">Use best</button></div>
+<table><tr><th>Stat</th><th>IV</th><th>EV</th><th>Total</th></tr>${p.stats.map(x=>{const k=x.stat.name;return `<tr data-k="${k}" data-b="${x.base_stat}"><td>${SM[k][0]}</td><td><input class="iv" type="number" inputmode="numeric" min="0" max="31" value="${b.iv[k]}" aria-label="${SM[k][0]} IV"></td><td><input class="evn" type="number" inputmode="numeric" min="0" max="252" step="4" value="${b.ev[k]}" aria-label="${SM[k][0]} EV"></td><td><b class="out"></b></td></tr>`}).join('')}</table><p class="sum" aria-live="polite"></p></div>`}
+function wireEv(p,el){const box=el.querySelector('.ev'),q=c=>box.querySelector(c),num=(i,min,max)=>Math.min(max,Math.max(min,Math.floor(+i.value)||0));
+const run=()=>{let total=0;const lv=num(q('.lv'),1,100);box.querySelectorAll('tr[data-k]').forEach(r=>{const iv=num(r.querySelector('.iv'),0,31),ev=num(r.querySelector('.evn'),0,252);total+=ev;r.querySelector('.out').textContent=calc(r.dataset.k,+r.dataset.b,iv,ev,lv,q('.nat').value,p.name)});
+q('.sum').textContent=total>510?`${total} of 510 EVs used: lower some by ${total-510}.`:`${total} of 510 EVs used.`;q('.sum').classList.toggle('over',total>510)};
+box.oninput=run;box.onchange=e=>{const i=e.target;if(i.tagName==='INPUT')i.value=num(i,+i.min,+i.max);run()};
+q('.reset').onclick=()=>{const b=best(p);q('.nat').value=b.nature;box.querySelectorAll('tr[data-k]').forEach(r=>{r.querySelector('.iv').value=b.iv[r.dataset.k];r.querySelector('.evn').value=b.ev[r.dataset.k]});run()};run()}
 function extra(s,p,el){curName=s.name;const types=p.types.map(x=>x.type.name);
 const weak=Object.keys(CH).map(a=>[a,mult(a,types)]).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);
 const strong=Object.keys(CH).filter(d=>types.some(a=>mult(a,[d])>1));
-el.querySelector('.art').insertAdjacentHTML('afterend',`<div class="box match"><h3>Weak to</h3>${weak.map(([t,m])=>chip(t,' ×'+m)).join('')}<h3>Super effective against</h3>${strong.map(t=>chip(t)).join('')||'Nothing'}</div><div class="box match">${build(p)}</div><div class="acts"><button id="cbtn"></button><button id="tbtn"></button></div>`);
+el.querySelector('.art').insertAdjacentHTML('afterend',`<div class="box match"><h3>Weak to</h3>${weak.map(([t,m])=>chip(t,' ×'+m)).join('')}<h3>Super effective against</h3>${strong.map(t=>chip(t)).join('')||'Nothing'}</div><div class="box match">${build(p)}</div>${evBox(p)}<div class="acts"><button id="cbtn"></button><button id="tbtn"></button></div>`);
+wireEv(p,el);
 const paintBtns=()=>{$('cbtn').textContent=caught[ck(s.name)]?'Caught ✓':'Mark caught';$('tbtn').textContent=team.some(m=>m.n===s.name)?'Remove from team':team.length<6?'Add to team':'Team is full'};
 $('cbtn').onclick=()=>{toggle(s.name);paintBtns();draw()};
 $('tbtn').onclick=()=>{const i=team.findIndex(m=>m.n===s.name);if(i>=0)team.splice(i,1);else if(team.length<6)team.push({n:s.name,t:types});keep('team',team);paintBtns()};paintBtns()}
