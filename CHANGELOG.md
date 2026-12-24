@@ -1,5 +1,13 @@
 # Galar and Paldea Pokédex
 
+## Version 2.0
+
+### New
+- Gold tech frame background, built into the app for offline use
+
+### Fixed
+- The background stays in place while you scroll
+
 ## Version 1.5
 
 ### New
