@@ -75,6 +75,11 @@ h1{animation:sheen 5s linear infinite}@keyframes sheen{to{background-position:20
 .card .box{animation:up .4s ease-out}@keyframes up{from{opacity:0;transform:translateY(14px)}}
 dialog[open]::backdrop{animation:fade .3s}@keyframes fade{from{opacity:0}}
 }
+.map{display:block;width:100%;max-width:340px;margin:6px auto;border-radius:12px;background:#12405c;border:3px solid var(--c,#b98a24)}
+.map .land{fill:#5d8a55;stroke:#d9c57a;stroke-width:1}.map circle{fill:#17202b;stroke:#fff;stroke-width:.5}
+.map text{fill:#fff;font-size:4px;text-anchor:middle;paint-order:stroke;stroke:#10202c;stroke-width:1px;text-transform:none}
+.map .hit circle{fill:#fff;stroke:#ff2d2d;stroke-width:1}.map .road{fill:none;stroke:#e8d9a0;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.map .hit text{fill:#ffe566;font-size:5px}
+@media(prefers-reduced-motion:no-preference){.map .hit circle{animation:ping 1.2s ease-in-out infinite}@keyframes ping{50%{stroke:#ffe566;stroke-width:3}}}
 </style></head><body>
 <header><div class="bar"><span class="lens"></span><h1>Galar and Paldea Pokédex</h1></div>
 <div class="bar"><select id="game" aria-label="Game"><option value="sword">Sword + DLC</option><option value="violet">Violet + DLC</option></select>
@@ -138,6 +143,36 @@ if(d.region)w.push('in '+cap(d.region));
 return [h,...w].join(' ')}
 function evos(n,rows=[]){for(const c of n.evolves_to){rows.push(`<tr><td><b>${cap(n.species.name)}</b> → <b>${cap(c.species.name)}</b></td><td>${[...new Set(c.evolution_details.map(evoText))].join('<br>or ')||'See Serebii'}</td></tr>`);evos(c,rows)}return rows}
 
+// Simplified maps: [label, x, y, pattern]. Positions are approximate.
+const MAPS={sword:{
+Galar:[100,160,[['Wyndon',50,9],['Route 10',50,20],['Spikemuth',76,29],['Route 9',62,32],['Circhester',44,31],['Route 8',31,38],['Stow-on-Side',20,47],['Ballonlea',13,59],['Route 6',28,60],['Route 7',36,49],['Hammerlocke',49,52],['Route 5',63,58],['Hulbury',83,66],['Turffield',76,81],['Route 4',65,92],['Lake of Outrage',20,70],['Dusty Bowl',46,66],['Giant\'s Cap',27,79],['Stony Wilderness',63,70],['Motostoke Riverbank',52,82],['Rolling Fields',42,93],['Motostoke',56,101],['Galar Mine',40,108,'Galar Mine(?! No)'],['Galar Mine No. 2',84,74],['Route 3',58,115],['Wedgehurst',52,129],['Route 2',32,129],['Route 1',42,140],['Slumbering Weald',23,147],['Postwick',54,151]]],
+'Isle of Armor':[100,100,[['Fields of Honor',50,83],['Soothing Wetlands',36,69],['Forest of Focus',65,66],['Challenge Beach',80,77],['Brawlers\' Cave',56,54],['Challenge Road',38,51],['Courageous Cavern',62,42],['Loop Lagoon',77,45],['Training Lowlands',27,37],['Warm-Up Tunnel',46,34],['Potbottom Desert',60,24],['Workout Sea',17,75],['Stepping-Stone Sea',83,61],['Insular Sea',17,56],['Honeycalm',82,15]]],
+'Crown Tundra':[100,100,[['Slippery Slope',45,85],['Freezington',48,72],['Frostpoint Field',60,77],['Giant\'s Bed',44,58],['Old Cemetery',65,61],['Snowslide Slope',31,43],['Tunnel to the Top',45,32],['Path to the Peak',51,19],['Crown Shrine',57,10],['Giant\'s Foot',74,49],['Roaring-Sea Caves',80,66],['Frigid Sea',17,68],['Three-Point Pass',24,57],['Ballimere Lake',70,28],['Lakeside Cave',85,31],['Dyna Tree',30,75],['Max Lair',79,80]]]},
+violet:{
+Paldea:[100,100,[['Mesagoza',50,68],['South Province',47,81],['West Province',21,48],['East Province',80,57],['North Province',70,21],['Area Zero',50,48,'Area Zero|Great Crater'],['Asado Desert',27,62],['Casseroya Lake',21,29],['Glaseado Mountain',41,26],['Dalizapa Passage',55,31],['Tagtree Thicket',70,39],['Socarrat Trail',84,33],['Alfornada Cavern',26,82],['Inlet Grotto',38,91],['Poco Path',56,91]]],
+Kitakami:[100,100,[['Mossui Town',45,88],['Apple Hills',27,73],['Kitakami Road',58,76],['Loyalty Plaza',44,66],['Reveler\'s Road',70,63],['Oni Mountain',50,44],['Wistful Fields',74,47],['Timeless Woods',76,19],['Paradise Barrens',27,20],['Infernal Pass',31,37],['Crystal Pool',50,28],['Mossfell Confluence',65,32],['Fellhorn Gorge',23,54],['Chilling Waterhead',43,56]]],
+'Blueberry Academy':[100,100,[['Savanna Biome',68,70],['Coastal Biome',32,70],['Canyon Biome',68,32],['Polar Biome',32,32]]]}};
+const ROADS={Galar:'M54 151L42 140L32 129L52 129L42 93L56 101L58 115L40 108L65 92L76 81L63 58L83 66M56 101L49 52L28 60L20 47L13 59M49 52L36 49L31 38L44 31L62 32L76 29L50 20L50 9'};
+function drawMap(name,[w,h,pins],where,icon){let hits=0;const dots=pins.map(([l,x,y,re])=>{const hit=new RegExp('(?:'+(re||l)+')(?!\\d)','i').test(where);if(hit)hits++;
+return {hit,svg:`<g class="${hit?'hit':''}"><circle cx="${x}" cy="${y}" r="${hit?6:1.3}"/>${hit?`<image href="${icon}" x="${x-7}" y="${y-8}" width="14" height="14"/><text x="${Math.min(w-18,Math.max(18,x))}" y="${y+11}">${l}</text>`:''}<title>${l}</title></g>`}});
+return {hits,html:`<b>${name}</b><svg class="map" viewBox="0 0 ${w} ${h}" role="img" aria-label="${name} map"><path class="land" d="M${w*.5} 2 C${w*.85} ${h*.02} ${w*.98} ${h*.25} ${w*.93} ${h*.45} S${w*.97} ${h*.85} ${w*.65} ${h*.97} S${w*.05} ${h*.95} ${w*.08} ${h*.65} S${w*.02} ${h*.08} ${w*.5} 2Z"/>${ROADS[name]?`<path class="road" d="${ROADS[name]}"/>`:''}<image href="map-${name.toLowerCase().replace(/ /g,'-')}.png" width="${w}" height="${h}" preserveAspectRatio="none" onerror="this.remove()"/>${dots.sort((a,b)=>a.hit-b.hit).map(d=>d.svg).join('')}</svg>`}}
+async function wiki(q){const k='wiki:'+q;if(cache[k])return cache[k];
+const r=await fetch('https://bulbapedia.bulbagarden.net/w/api.php?format=json&origin=*&redirects=1&action=parse&'+q);const j=await r.json();if(!j.parse)throw Error('wiki');return cache[k]=j.parse}
+async function locations(en,game){const page='page='+encodeURIComponent(en+' (Pokémon)');
+const sec=(await wiki(page+'&prop=sections')).sections.find(x=>x.line.replace(/<[^>]+>/g,'')==='Game locations');if(!sec)throw Error('section');
+const doc=new DOMParser().parseFromString((await wiki(page+'&prop=text&section='+sec.index)).text['*'],'text/html');
+doc.querySelectorAll('sup,style').forEach(x=>x.remove());
+const mine=game==='sword'?/^(Sword|(Sword )?Expansion Pass)$/:/^(Violet|The Hidden Treasure of Area Zero( \(Violet\))?)$/;
+const rows=new Map();doc.querySelectorAll('th').forEach(th=>{const label=th.textContent.trim();if(!mine.test(label))return;
+const td=th.parentElement.querySelector(':scope > td');if(td)rows.set(td,[label,td.textContent.replace(/\s+/g,' ').trim()])});
+return [...rows.values()]}
+async function showMap(en,game,box,t,icon){const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');let rows=[],failed=false;
+try{rows=await locations(en,game)}catch(e){failed=true}
+if(t!==token||!box.isConnected)return;
+const where=rows.map(r=>r[1]).join(' · '),maps=Object.entries(MAPS[game]).map(([n,m])=>drawMap(n,m,where,icon)),found=maps.filter(m=>m.hits);
+const note=failed?'Couldn’t load locations from Bulbapedia. Use the Serebii link below.':found.length?'Pokémon icons show listed areas. Positions are approximate.':rows.length?'No pin matches this entry. Read the location details below.':'No location found for this game. Check the Serebii link below.';
+box.innerHTML=`<p>${note}</p>${(found.length?found:maps.slice(0,1)).map(m=>m.html).join('')}${rows.map(r=>`<p><b>${esc(r[0])}:</b> ${esc(r[1])}</p>`).join('')}${failed?'':`<p><small>Location text from <a href="https://bulbapedia.bulbagarden.net/wiki/${encodeURIComponent(en+' (Pokémon)')}" target="_blank" rel="noopener">Bulbapedia</a> (CC BY-NC-SA).</small></p>`}`}
+
 async function show(name,form){const t=++token,g=G[$('game').value],el=$('detail');el.className='';el.innerHTML='<div class="card">Loading…</div>';if(!el.open)el.showModal();
 try{const s=await get('pokemon-species/'+name);
 const p=await get('pokemon/'+(form||s.varieties.find(v=>v.is_default).pokemon.name));
@@ -158,7 +193,8 @@ el.innerHTML=`<div class="card"><button id="close">Close</button>
 ${s.varieties.length>1?`<select id="form" aria-label="Form">${s.varieties.map(v=>`<option ${v.pokemon.name===p.name?'selected':''}>${v.pokemon.name}</option>`).join('')}</select>`:''}
 <div class="box">${p.height/10} m, ${p.weight/10} kg.<br><i>${text.replace(/\s+/g,' ')}</i></div>
 <div class="box"><h3>Spawns and rarity</h3><p>${rare} (catch rate ${s.capture_rate} of 255).</p>
-${spots.length?`<table><tr><th>Location</th><th>Max chance</th></tr>${spots.join('')}</table>`:'<p>PokéAPI has no spawn data for this one.</p>'}
+<div id="spawnmap"><p>Loading map…</p></div>
+${spots.length?`<table><tr><th>Location</th><th>Max chance</th></tr>${spots.join('')}</table>`:''}
 <p><a href="${ser}" target="_blank" rel="noopener">See locations and spawn details on Serebii</a></p></div>
 <div class="box"><h3>Evolution</h3>${chain.length?`<table>${chain.join('')}</table>`:'Does not evolve.'}</div>
 <div class="box"><h3>Stats and abilities</h3><table>${p.stats.map(x=>`<tr><td>${nice(x.stat.name)}</td><td>${x.base_stat}</td><td><div class="stat"><i style="width:${Math.min(100,x.base_stat/2.55)}%"></i></div></td></tr>`).join('')}</table>
@@ -166,6 +202,7 @@ ${spots.length?`<table><tr><th>Location</th><th>Max chance</th></tr>${spots.join
 <p>Egg groups: ${s.egg_groups.map(x=>nice(x.name)).join(', ')}. Base friendship: ${s.base_happiness??'unknown'}.</p></div>
 <div class="box"><h3>Moves</h3>${moves.length?`<table><tr><th>Move</th><th>Learned by</th></tr>${moves.map(m=>`<tr class="mv" data-m="${m[2]}"><td><span class="mi">•</span> ${nice(m[2])} <span class="mt"></span></td><td>${m[0]==='level-up'?(m[1]?'Level '+m[1]:'Level up or evolution'):nice(m[0])}</td></tr>`).join('')}</table>`:'No move data for this game. Check Serebii.'}</div></div>`;
 $('close').onclick=()=>el.close();
+showMap(en,$('game').value,$('spawnmap'),t,p.sprites.versions?.['generation-viii']?.icons?.front_default||p.sprites.front_default||art(p));
 el.querySelectorAll('.mv').forEach(async r=>{try{const n=(await get('move/'+r.dataset.m)).type.name;
 r.style.setProperty('--m',TC[n]||'#8995a3');r.querySelector('.mi').textContent=IC[n]||'•';
 r.querySelector('.mt').innerHTML=`<span class="type" style="--t:${TC[n]||'#8995a3'}">${n}</span>`}catch(e){}});
