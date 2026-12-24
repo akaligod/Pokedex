@@ -1,5 +1,19 @@
 # Galar and Paldea Pokédex
 
+## Version 2.5
+
+### New
+- Suggested nature and attacker and defender role on each card, with stat icons and colors
+
+## Version 2.1
+
+### New
+- Caught tracker with progress bar
+- Filters for type, area or biome, and caught (area filter covers opened cards)
+- Weaknesses and super effective types on cards
+- Team builder
+- Small tiles option
+
 ## Version 2.0
 
 ### New

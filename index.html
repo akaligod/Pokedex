@@ -95,12 +95,21 @@ header input{border-color:#c9a35a55;background:#0e0e0c}
 header button:active{transform:translateY(1px);box-shadow:inset 0 0 14px #ffd98088}
 header select:focus,header input:focus{border-color:#ffd980}
 header option{background:#1d1c19;color:#f1dca7}
+.type.glow{margin:4px;box-shadow:0 0 10px 2px var(--t);text-shadow:0 0 6px var(--t),0 1px 2px #000,0 0 2px #000}
+.match h3,.acts{margin-top:8px}.acts{display:flex;gap:8px}.acts button{flex:1}
+#filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;color:#f1dca7;font-size:.8rem}#filters[hidden]{display:none}header #filters input{width:auto;height:auto}#filters small{grid-column:1/-1}
+#prog{color:#f7e08a;margin-bottom:12px}#prog progress{display:block;width:100%;accent-color:#d8ae45}
+.tile{position:relative}.tile .catch{position:absolute;top:2px;right:2px;z-index:2;width:30px;height:30px;line-height:28px;text-align:center;font-style:normal;border-radius:50%;border:1px solid #c9a35a;background:#000a;color:#666}.tile .catch.on{background:#2f9e44;color:#fff;box-shadow:0 0 10px #51e06c}
+#list.three{grid-template-columns:repeat(3,1fr);gap:10px}#list.three .tile b{font-size:.7rem}#list.three .type{font-size:.55rem}
+.member{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0;text-transform:capitalize}
 </style></head><body>
 <header><div class="bar"><span class="lens"></span><h1>Galar and Paldea Pokédex</h1></div>
 <div class="bar"><select id="game" aria-label="Game"><option value="sword">Sword + DLC</option><option value="violet">Violet + DLC</option></select>
-<select id="dex" aria-label="Area"></select><input id="q" type="search" placeholder="Name or number" aria-label="Search"><button id="notesbtn">Patch notes</button></div></header>
-<main><p>Double tap or double click a Pokémon to open its card.</p><div id="list"></div></main>
-<dialog id="notes" aria-label="Patch notes"><div class="card"><form method="dialog"><button>Close</button></form><h2>Version 2.0</h2><div class="box"><h3>New</h3><ul><li>Gold tech frame background, built into the app for offline use</li><li>Slimmer top bar and buttons that match the background</li></ul><h3>Fixed</h3><ul><li>The background stays in place while you scroll</li><li>Pictures that fail to load are tried again and no longer saved as broken</li></ul></div><h2>Version 1.5</h2><div class="box"><h3>New</h3><ul><li>Area markers repositioned to match the new maps</li><li>New map images for Galar, Isle of Armor, Crown Tundra, Paldea, Kitakami and the Terarium</li><li>Maps are saved for offline use</li><li>Tap a map to zoom in or out</li></ul><h3>Improved</h3><ul><li>All maps for the game show when no area marker matches, including offline</li><li>Location details you have opened are saved for offline use</li></ul><h3>Known limitations</h3><ul><li>Marker positions are approximate</li><li>New location details need an internet connection the first time</li></ul></div><h2>Version 1.2</h2><div class="box"><h3>New</h3><ul><li>Spawn map on each Pokémon card for Sword and Violet, including DLC areas</li><li>Location details loaded from Bulbapedia, shown under the map</li><li>Pokémon icons mark listed areas on the map</li><li>Support for your own map background images</li></ul><h3>Improved</h3><ul><li>Routes added to the Galar map</li><li>The empty spawn data message has been replaced by the map and location details</li></ul><h3>Known limitations</h3><ul><li>Maps are simplified and marker positions are approximate</li><li>Locations need an internet connection to load</li></ul></div></div></dialog>
+<select id="dex" aria-label="Area"></select><input id="q" type="search" placeholder="Name or number" aria-label="Search"><button id="fbtn">Filters</button><button id="teambtn">My team</button><button id="notesbtn">Patch notes</button></div>
+<div id="filters" hidden><select id="ftype" aria-label="Type"></select><select id="farea" aria-label="Area or biome"></select><select id="fcaught" aria-label="Caught"><option value="">Caught or not</option><option value="y">Caught</option><option value="n">Not caught</option></select><label><input id="small" type="checkbox"> Small tiles</label><small>Area filter covers Pokémon whose cards you have opened.</small></div></header>
+<main><p>Double tap or double click a Pokémon to open its card.</p><div id="prog"></div><div id="list"></div></main>
+<dialog id="notes" aria-label="Patch notes"><div class="card"><form method="dialog"><button>Close</button></form><h2>Version 2.5</h2><div class="box"><ul><li>Suggested nature and attacker and defender role on each card</li></ul></div><h2>Version 2.1</h2><div class="box"><ul><li>Caught tracker with progress bar</li><li>Filters for type, area or biome, and caught</li><li>Weaknesses and super effective types on cards</li><li>Team builder</li><li>Small tiles option</li></ul></div><h2>Version 2.0</h2><div class="box"><h3>New</h3><ul><li>Gold tech frame background, built into the app for offline use</li><li>Slimmer top bar and buttons that match the background</li></ul><h3>Fixed</h3><ul><li>The background stays in place while you scroll</li><li>Pictures that fail to load are tried again and no longer saved as broken</li></ul></div><h2>Version 1.5</h2><div class="box"><h3>New</h3><ul><li>Area markers repositioned to match the new maps</li><li>New map images for Galar, Isle of Armor, Crown Tundra, Paldea, Kitakami and the Terarium</li><li>Maps are saved for offline use</li><li>Tap a map to zoom in or out</li></ul><h3>Improved</h3><ul><li>All maps for the game show when no area marker matches, including offline</li><li>Location details you have opened are saved for offline use</li></ul><h3>Known limitations</h3><ul><li>Marker positions are approximate</li><li>New location details need an internet connection the first time</li></ul></div><h2>Version 1.2</h2><div class="box"><h3>New</h3><ul><li>Spawn map on each Pokémon card for Sword and Violet, including DLC areas</li><li>Location details loaded from Bulbapedia, shown under the map</li><li>Pokémon icons mark listed areas on the map</li><li>Support for your own map background images</li></ul><h3>Improved</h3><ul><li>Routes added to the Galar map</li><li>The empty spawn data message has been replaced by the map and location details</li></ul><h3>Known limitations</h3><ul><li>Maps are simplified and marker positions are approximate</li><li>Locations need an internet connection to load</li></ul></div></div></dialog>
+<dialog id="team" aria-label="My team"><div class="card"><form method="dialog"><button>Close</button></form><h2>My team</h2><div class="box" id="teambody"></div></div></dialog>
 <dialog id="detail" aria-label="Pokémon card"></dialog>
 <script>
 const API='https://pokeapi.co/api/v2/';
@@ -186,10 +195,11 @@ const mine=game==='sword'?/^(Sword|(Sword )?Expansion Pass)$/:/^(Violet|The Hidd
 const rows=new Map();doc.querySelectorAll('th').forEach(th=>{const label=th.textContent.trim();if(!mine.test(label))return;
 const td=th.parentElement.querySelector(':scope > td');if(td)rows.set(td,[label,td.textContent.replace(/\s+/g,' ').trim()])});
 return [...rows.values()]}
-async function showMap(en,game,box,t,icon){const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');let rows=[],failed=false;
+async function showMap(en,game,box,t,icon){const sp=curName;const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');let rows=[],failed=false;
 try{rows=await locations(en,game)}catch(e){failed=true}
 if(t!==token||!box.isConnected)return;
 const where=rows.map(r=>r[1]).join(' · '),maps=Object.entries(MAPS[game]).map(([n,m])=>drawMap(n,m,where,icon)),found=maps.filter(m=>m.hits);
+if(!failed)remember(game,sp,where);
 const note=failed?'Couldn’t load locations from Bulbapedia. Use the Serebii link below.':found.length?'Tap a map to zoom. Pokémon icons show listed areas. Positions are approximate.':rows.length?'No pin matches this entry. Read the location details below.':'No location found for this game. Check the Serebii link below.';
 box.innerHTML=`<p>${note}</p>${(found.length?found:maps).map(m=>m.html).join('')}${rows.map(r=>`<p><b>${esc(r[0])}:</b> ${esc(r[1])}</p>`).join('')}${failed?'':`<p><small>Location text from <a href="https://bulbapedia.bulbagarden.net/wiki/${encodeURIComponent(en+' (Pokémon)')}" target="_blank" rel="noopener">Bulbapedia</a> (CC BY-NC-SA).</small></p>`}`}
 
@@ -221,7 +231,7 @@ ${spots.length?`<table><tr><th>Location</th><th>Max chance</th></tr>${spots.join
 <p>Abilities: ${p.abilities.map(a=>nice(a.ability.name)+(a.is_hidden?' (hidden)':'')).join(', ')}</p>
 <p>Egg groups: ${s.egg_groups.map(x=>nice(x.name)).join(', ')}. Base friendship: ${s.base_happiness??'unknown'}.</p></div>
 <div class="box"><h3>Moves</h3>${moves.length?`<table><tr><th>Move</th><th>Learned by</th></tr>${moves.map(m=>`<tr class="mv" data-m="${m[2]}"><td><span class="mi">•</span> ${nice(m[2])} <span class="mt"></span></td><td>${m[0]==='level-up'?(m[1]?'Level '+m[1]:'Level up or evolution'):nice(m[0])}</td></tr>`).join('')}</table>`:'No move data for this game. Check Serebii.'}</div></div>`;
-$('close').onclick=()=>el.close();
+$('close').onclick=()=>el.close();extra(s,p,el);
 showMap(en,$('game').value,$('spawnmap'),t,p.sprites.versions?.['generation-viii']?.icons?.front_default||p.sprites.front_default||art(p));
 el.querySelectorAll('.mv').forEach(async r=>{try{const n=(await get('move/'+r.dataset.m)).type.name;
 r.style.setProperty('--m',TC[n]||'#8995a3');r.querySelector('.mi').textContent=IC[n]||'•';
@@ -236,5 +246,52 @@ document.querySelector('.sel')?.classList.remove('sel');b.classList.add('sel');
 const now=Date.now();if(e.detail===0||(last.b===b&&now-last.t<450)){last={};show(b.dataset.s)}else last={b,t:now}};
 $('detail').onclose=()=>token++;
 setGame();
+</script><script>
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// attack type: [double damage to, half damage to, no damage to]
+const CH={normal:['','rock steel','ghost'],fire:['grass ice bug steel','fire water rock dragon',''],water:['fire ground rock','water grass dragon',''],electric:['water flying','electric grass dragon','ground'],grass:['water ground rock','fire grass poison flying bug dragon steel',''],ice:['grass ground flying dragon','fire water ice steel',''],fighting:['normal ice rock dark steel','poison flying psychic bug fairy','ghost'],poison:['grass fairy','poison ground rock ghost','steel'],ground:['fire electric poison rock steel','grass bug','flying'],flying:['grass fighting bug','electric rock steel',''],psychic:['fighting poison','psychic steel','dark'],bug:['grass psychic dark','fire fighting poison flying ghost steel fairy',''],rock:['fire ice flying bug','fighting ground steel',''],ghost:['psychic ghost','dark','normal'],dragon:['dragon','steel','fairy'],dark:['psychic ghost','fighting dark fairy',''],steel:['ice rock fairy','fire water electric steel',''],fairy:['fighting dragon dark','fire poison steel','']};
+const has=(l,t)=>l.split(' ').includes(t),mult=(a,defs)=>defs.reduce((m,d)=>m*(has(CH[a][2],d)?0:has(CH[a][0],d)?2:has(CH[a][1],d)?.5:1),1);
+const chip=(t,x='')=>`<span class="type glow" style="--t:${TC[t]}">${IC[t]} ${t}${x}</span>`;
+let caught=load('caught',{}),team=load('team',[]),curName='',typeIds=null;
+const ck=n=>$('game').value+':'+n;
+const base=draw;
+draw=function(){const all=entries,a=$('farea').value,c=$('fcaught').value,g=$('game').value,seen=load('areas',{});
+entries=all.filter(e=>{const n=e.pokemon_species.name,id=+e.pokemon_species.url.split('/').at(-2);
+return (!typeIds||typeIds.has(id))&&(!a||(seen[g+':'+n]||[]).includes(a))&&(!c||!!caught[ck(n)]===(c==='y'))});
+base();entries=all;
+document.querySelectorAll('.tile').forEach(b=>b.insertAdjacentHTML('beforeend',`<i class="catch${caught[ck(b.dataset.s)]?' on':''}" title="Caught">✓</i>`));
+const got=all.filter(e=>caught[ck(e.pokemon_species.name)]).length;$('prog').innerHTML=`${got} of ${all.length} caught<progress max="${all.length||1}" value="${got}"></progress>`};
+function toggle(n){if(caught[ck(n)])delete caught[ck(n)];else caught[ck(n)]=1;keep('caught',caught)}
+$('list').addEventListener('click',e=>{const i=e.target.closest('.catch');if(!i)return;e.stopPropagation();toggle(i.parentElement.dataset.s);draw()},true);
+function areaList(){$('farea').innerHTML='<option value="">Any area or biome</option>'+Object.entries(MAPS[$('game').value]).map(([r,m])=>`<optgroup label="${r}">${m[2].map(p=>`<option>${p[0]}</option>`).join('')}</optgroup>`).join('')}
+function remember(game,n,where){const all=load('areas',{});all[game+':'+n]=Object.values(MAPS[game]).flatMap(m=>m[2].filter(([l,,,re])=>new RegExp('(?:'+(re||l)+')(?!\\d)','i').test(where)).map(p=>p[0]));keep('areas',all)}
+const SM={hp:['HP','❤️','#e5484d'],attack:['Attack','⚔️','#f76b15'],defense:['Defense','🛡️','#d9a400'],'special-attack':['Sp. Atk','🔮','#3d7bff'],'special-defense':['Sp. Def','✨','#2f9e44'],speed:['Speed','💨','#e93d82']};
+const stat=(k,x='')=>`<span class="type glow" style="--t:${SM[k][2]}">${SM[k][1]} ${x}${SM[k][0]}</span>`;
+// A suggestion worked out from base stats only, not from competitive usage data
+function build(p){const v=Object.fromEntries(p.stats.map(x=>[x.stat.name,x.base_stat]));
+const phys=v.attack>=v['special-attack'],atk=phys?'attack':'special-attack',def=v.defense>=v['special-defense']?'defense':'special-defense';
+const tank=(v.hp+v.defense+v['special-defense'])/3>(v[atk]+v.speed)/2;
+let nature,up,down=phys?'special-attack':'attack';
+if(tank){up=def;nature=def==='defense'?(phys?'Impish':'Bold'):(phys?'Careful':'Calm')}
+else if(v.speed>=80){up='speed';nature=phys?'Jolly':'Timid'}
+else{up=atk;nature=phys?'Adamant':'Modest'}
+return `<h3>Role</h3><span class="type glow" style="--t:${SM[atk][2]}">${SM[atk][1]} ${phys?'Physical':'Special'} attacker</span><span class="type glow" style="--t:${SM[def][2]}">${SM[def][1]} ${def==='defense'?'Physical':'Special'} defender</span><h3>Suggested nature: ${nature}</h3>${stat(up,'▲ ')}${stat(down,'▼ ')}<p><small>Based on base stats.</small></p>`}
+function extra(s,p,el){curName=s.name;const types=p.types.map(x=>x.type.name);
+const weak=Object.keys(CH).map(a=>[a,mult(a,types)]).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);
+const strong=Object.keys(CH).filter(d=>types.some(a=>mult(a,[d])>1));
+el.querySelector('.art').insertAdjacentHTML('afterend',`<div class="box match"><h3>Weak to</h3>${weak.map(([t,m])=>chip(t,' ×'+m)).join('')}<h3>Super effective against</h3>${strong.map(t=>chip(t)).join('')||'Nothing'}</div><div class="box match">${build(p)}</div><div class="acts"><button id="cbtn"></button><button id="tbtn"></button></div>`);
+const paintBtns=()=>{$('cbtn').textContent=caught[ck(s.name)]?'Caught ✓':'Mark caught';$('tbtn').textContent=team.some(m=>m.n===s.name)?'Remove from team':team.length<6?'Add to team':'Team is full'};
+$('cbtn').onclick=()=>{toggle(s.name);paintBtns();draw()};
+$('tbtn').onclick=()=>{const i=team.findIndex(m=>m.n===s.name);if(i>=0)team.splice(i,1);else if(team.length<6)team.push({n:s.name,t:types});keep('team',team);paintBtns()};paintBtns()}
+function showTeam(){const bad=Object.keys(CH).map(a=>({a,w:team.filter(m=>mult(a,m.t)>1).length,r:team.filter(m=>mult(a,m.t)<1).length})).filter(x=>x.w>x.r).sort((a,b)=>b.w-b.r-(a.w-a.r));
+$('teambody').innerHTML=(team.map((m,i)=>`<div class="member"><b>${nice(m.n)}</b><span>${m.t.map(t=>chip(t)).join('')}</span><button data-i="${i}">Remove</button></div>`).join('')||'<p>Open a Pokémon card and tap Add to team.</p>')+(team.length?`<h3>Your team struggles against</h3>${bad.map(x=>chip(x.a,` (${x.w} weak)`)).join('')||'No major gaps.'}`:'')}
+$('teambtn').onclick=()=>{showTeam();$('team').showModal()};
+$('teambody').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;team.splice(+i,1);keep('team',team);showTeam()};
+$('fbtn').onclick=()=>$('filters').hidden=!$('filters').hidden;
+$('ftype').innerHTML='<option value="">Any type</option>'+Object.keys(CH).map(t=>`<option value="${t}">${IC[t]} ${t}</option>`).join('');
+$('ftype').onchange=async()=>{const t=$('ftype').value;try{typeIds=t?new Set((await get('type/'+t)).pokemon.map(x=>+x.pokemon.url.split('/').at(-2))):null;draw()}catch(e){$('ftype').value='';typeIds=null;draw();alert('Connect to the internet to load this type once.')}};
+$('farea').onchange=$('fcaught').onchange=()=>draw();$('q').oninput=()=>draw();
+$('small').checked=load('small',false);const size=()=>{$('list').classList.toggle('three',$('small').checked);keep('small',$('small').checked)};$('small').onchange=size;size();
+$('game').addEventListener('change',areaList);areaList();
 </script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body></html>
