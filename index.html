@@ -116,14 +116,90 @@ dialog option{background:#1d1c19;color:#f1dca7}
 .ev p{font-weight:400;margin:6px 0}.ev th,.ev td{padding:4px 2px}.ev input{width:100%;min-width:0;padding:4px;font-size:.85rem;text-align:center}
 .ev td input{max-width:64px}.ev .opts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.ev .opts input{width:64px;flex:none}.ev select{padding:5px 8px;font-size:.85rem}
 .ev .over{color:#b00020;font-weight:700}
+.mv{touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#movecard{width:min(350px,92vw);padding:2px;background:var(--c);border-radius:22px;box-shadow:0 0 16px 3px var(--c),0 0 46px 8px color-mix(in srgb,var(--c) 55%,transparent)}
+#movecard .card{min-height:76vh;padding:20px 16px;border-radius:20px;color:#f4efe2;text-align:center;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--c) 42%,transparent),transparent 55%),#111216}
+#movecard .card::before{content:none}
+#movecard .shut{position:absolute;top:10px;right:10px;width:34px;height:34px;padding:0;border-radius:50%;line-height:1}
+#movecard .orb{width:68px;height:68px;margin:6px auto 10px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:#0008;border:2px solid var(--c);box-shadow:0 0 18px var(--c),inset 0 0 14px var(--c)}
+#movecard h2{font-size:1.55rem;margin-bottom:6px}
+#movecard .desc{font-weight:400;margin:14px 4px}
+#movecard .big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+#movecard .big div{padding:10px 4px;border-radius:12px;background:#ffffff0d;border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+#movecard .big b{display:block;font-size:1.5rem;line-height:1.2}#movecard small{color:#c9c2b0}
+#movecard dl{margin:0;text-align:left;font-size:.9rem}
+#movecard dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 4px;border-top:1px solid #ffffff1a}
+#movecard dt{color:#c9c2b0;font-weight:400}#movecard dd{margin:0;text-align:right}
+.bubble{position:fixed;z-index:9;width:210px;padding:10px 12px;border-radius:16px;border:2px solid var(--c);color:#f4efe2;text-align:center;pointer-events:none;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--c) 42%,transparent),transparent 70%),#111216;box-shadow:0 0 14px 2px var(--c),0 0 30px 4px color-mix(in srgb,var(--c) 55%,transparent)}
+.bubble>b{display:block;margin-bottom:6px}.bubble div{display:flex;justify-content:space-around;margin-top:8px}.bubble span b{display:block;font-size:1.1rem}.bubble small{color:#c9c2b0;font-weight:400}.bubble .type b{display:inline}
+/* Legendary, mythical, pseudo-legendary: the dialog stays still and the card scrolls, so the glow and shimmer stay in view */
+dialog.holo{padding:3px;border-radius:22px;background:linear-gradient(145deg,var(--g),#f7e08a 30%,var(--g) 52%,#f7e08a 75%,var(--g));box-shadow:0 0 14px 4px var(--g),0 0 36px 12px var(--g),0 0 80px 24px color-mix(in srgb,var(--g) 55%,transparent)}
+dialog.holo[open]{display:flex;flex-direction:column;overflow:hidden}
+dialog.holo .card{min-height:0;overflow-y:auto;overscroll-behavior:contain;border-radius:19px;box-shadow:none}
+dialog.holo .card::after{content:none}
+dialog.holo::after{content:"";position:absolute;inset:3px;z-index:3;border-radius:19px;pointer-events:none;box-shadow:inset 0 0 14px 4px var(--g),inset 0 0 44px 12px color-mix(in srgb,var(--g) 70%,transparent);background:linear-gradient(115deg,#0000 36%,color-mix(in srgb,var(--g) 30%,transparent) 44%,#fff7 49%,#fff3b866 52%,color-mix(in srgb,var(--g) 30%,transparent) 57%,#0000 64%) 150% 0/260% 100% no-repeat}
+@media(prefers-reduced-motion:no-preference){
+dialog.holo[open]{animation:pop .3s ease-out,aura 2.8s ease-in-out .3s infinite}
+@keyframes aura{50%{box-shadow:0 0 20px 7px var(--g),0 0 52px 18px var(--g),0 0 110px 34px color-mix(in srgb,var(--g) 55%,transparent)}}
+dialog.holo::after{animation:sweep 3.6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes sweep{from{background-position:150% 0}65%,to{background-position:-60% 0}}}
+/* refined rare cards: bold gold edge, dark background tinted by type, rarity colour kept for the glow */
+dialog.holo{padding:5px;background:var(--gold);box-shadow:0 0 0 1px #5a420e,0 0 14px 3px var(--g),0 0 40px 10px color-mix(in srgb,var(--g) 60%,transparent)}
+#detail .card{border-radius:17px;color:#f4efe2;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--c) 72%,#111216),transparent 75%),linear-gradient(165deg,color-mix(in srgb,var(--c) 50%,#111216),color-mix(in srgb,var(--d) 40%,#111216))}
+dialog.holo::after{inset:5px;border-radius:17px;border:1px solid #f7e08a;box-shadow:inset 0 0 12px 2px color-mix(in srgb,var(--g) 75%,transparent),inset 0 0 34px 8px color-mix(in srgb,var(--g) 30%,transparent);background:linear-gradient(115deg,#0000 40%,color-mix(in srgb,var(--c) 18%,transparent) 46%,#fff3b838 50%,color-mix(in srgb,var(--g) 18%,transparent) 54%,#0000 60%) 150% 0/260% 100% no-repeat}
+#detail .card .box{color:#f4efe2;border:1px solid #c9a35a;background:linear-gradient(color-mix(in srgb,var(--c) 24%,#15161bee),#111216ee)}
+#detail .card .box h3{color:#f7e08a;border-bottom:1px solid #c9a35a}
+#detail .art{border-color:#d8ae45;background:radial-gradient(circle,color-mix(in srgb,var(--c) 60%,#2a2a30),#15161b 80%)}
+#detail td,#detail th{border-bottom-color:#ffffff1f}
+#detail .box a{color:#f7e08a}#detail .ev .over{color:#ff8a8a}
+@media(prefers-reduced-motion:no-preference){@keyframes aura{50%{box-shadow:0 0 0 1px #5a420e,0 0 18px 5px var(--g),0 0 52px 14px color-mix(in srgb,var(--g) 60%,transparent)}}}
+/* the same gold edge and type-tinted background on every Pokémon card */
+#detail{--c:#b98a24;--d:#b98a24;padding:5px;border-radius:22px;background:var(--gold)}
+#detail:not(.holo){box-shadow:0 0 0 1px #5a420e,0 0 16px 3px #d8ae4570}
+#detail[open]{display:flex;flex-direction:column;overflow:hidden}
+#detail .card{min-height:0;overflow-y:auto;overscroll-behavior:contain;border-radius:17px}
+#detail:not(.holo)::after{content:"";position:absolute;inset:5px;z-index:3;border:1px solid #f7e08a;border-radius:17px;pointer-events:none}
+.holo.para{--g:#ffb800}.holo.ultra{--g:#5e1a8c}
+dialog.holo.ultra{box-shadow:0 0 14px 6px #000,0 0 34px 13px var(--g),0 0 70px 26px #2c0a47}
+@media(prefers-reduced-motion:no-preference){dialog.holo.ultra[open]{animation:pop .3s ease-out,smoke 3.4s ease-in-out .3s infinite}
+@keyframes smoke{50%{box-shadow:0 0 22px 10px #000,0 0 48px 20px var(--g),0 0 100px 38px #2c0a47}}}
+dialog.holo.ultra::after{box-shadow:inset 0 0 10px 3px #000,inset 0 0 30px 7px #2a0845e6,inset 0 0 56px 14px #7a1fb099}
+.forms{margin:8px 0}.forms button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;color:#fbeeb8;background:#121216e6;border:1px solid #c9a35a;border-radius:14px;box-shadow:0 3px 0 #5a420e}
+.forms .fbtn{padding:3px 14px 3px 8px}.forms span{flex:1;min-width:0}.forms i{font-style:normal;color:#f7e08a;transition:transform .2s}.forms [aria-expanded=true] i{transform:rotate(180deg)}
+.forms img{width:44px;height:44px;object-fit:contain;flex:none}
+.flist{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px}.flist[hidden]{display:none}
+.flist button{padding:4px 8px;font-size:.82rem;line-height:1.2;box-shadow:none}.flist button[aria-pressed=true]{border-color:#f7e08a;background:#4a3a12;box-shadow:0 0 8px #ffcc4480}
+/* moves as slim rounded buttons */
+#detail .mvt{border-collapse:separate;border-spacing:0 4px}
+#detail .mvt th{padding:0 10px;border:0;font-size:.8rem;color:#f7e08a}
+#detail .mv td{padding:6px 10px;line-height:1.25;font-size:.9rem;color:#fbeeb8;background:linear-gradient(color-mix(in srgb,var(--m,#b98a24) 16%,#24242a),#111216);border:solid color-mix(in srgb,var(--m,#b98a24) 40%,#c9a35a);border-width:1px 0;box-shadow:0 2px 0 #0008}
+#detail .mv td:first-child{border-left:4px solid var(--m,#b98a24);border-radius:14px 0 0 14px}
+#detail .mv td:last-child{border-right-width:1px;border-radius:0 14px 14px 0;text-align:right;font-size:.78rem}
+#detail .mv .type{margin:0 2px;box-shadow:0 0 6px var(--t)}
+#detail .mv:active td{transform:translateY(2px);box-shadow:none;filter:brightness(1.25)}
+@media(hover:hover){#detail .mv:hover td{filter:brightness(1.2)}}
+#detail .mv:focus-visible{outline:2px solid #fff3b8;border-radius:14px}
+/* type icons */
+.ti{width:1.35em;height:1.35em;vertical-align:-.3em;border-radius:50%;box-shadow:0 0 0 1px #fffc;flex:none}
+.type .ti{margin:1px 3px 1px -4px}
+.card::before{content:"";width:92px;height:190px;background:var(--i1,none) top/84px no-repeat,var(--i2,none) bottom/84px no-repeat}
+.card h3::after{content:"";display:inline-block;width:44px;height:19px;margin-left:8px;vertical-align:-3px;background:var(--i1,none) left/19px no-repeat,var(--i2,none) right/19px no-repeat}
+#movecard .card h3::after{content:none}#movecard .orb .ti{width:52px;height:52px}
+#tbtnf,#tlist button{display:flex;align-items:center;gap:8px;text-transform:capitalize;color:#fbeeb8;background:#121216;border:1px solid #c9a35a;border-radius:14px;box-shadow:0 3px 0 #5a420e}
+#tbtnf{min-width:150px;padding:6px 12px}#tbtnf span{flex:1;text-align:left}#tbtnf i{font-style:normal;color:#f7e08a}
+#tpick:has(#tlist:not([hidden])){flex-basis:100%;width:100%;grid-column:1/-1}
+#tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:7px;margin-top:8px;padding:8px;max-height:45vh;overflow-y:auto;border:1px solid #b98a24;border-radius:16px;background:#0b0b0d;box-shadow:0 0 12px #ffcc4440}
+#tlist[hidden]{display:none}#tlist button{padding:6px 8px;font-size:.85rem;box-shadow:none;border-color:color-mix(in srgb,var(--t) 55%,#c9a35a)}
+#tlist button[aria-pressed=true]{background:color-mix(in srgb,var(--t) 35%,#121216);box-shadow:0 0 9px var(--t)}
 </style></head><body>
 <header><div class="bar"><span class="lens"></span><h1>Galar and Paldea Pokédex</h1></div>
 <div class="bar"><select id="game" aria-label="Game"><option value="sword">Sword + DLC</option><option value="violet">Violet + DLC</option></select>
 <select id="dex" aria-label="Area"></select><input id="q" type="search" placeholder="Name or number" aria-label="Search"><button id="fbtn">Filters</button><button id="teambtn">My team</button><button id="notesbtn">Patch notes</button></div>
-<div id="filters" hidden><select id="ftype" aria-label="Type"></select><select id="farea" aria-label="Area or biome"></select><select id="fcaught" aria-label="Caught"><option value="">Caught or not</option><option value="y">Caught</option><option value="n">Not caught</option></select><label><input id="small" type="checkbox"> Small tiles</label><small>Area filter covers Pokémon whose cards you have opened.</small></div></header>
+<div id="filters" hidden><select id="ftype" aria-label="Type" hidden></select><div id="tpick"><button type="button" id="tbtnf" aria-expanded="false"></button><div id="tlist" hidden></div></div><select id="farea" aria-label="Area or biome"></select><select id="fcaught" aria-label="Caught"><option value="">Caught or not</option><option value="y">Caught</option><option value="n">Not caught</option></select><label><input id="small" type="checkbox"> Small tiles</label><small>Area filter covers Pokémon whose cards you have opened.</small></div></header>
 <main><p>Double tap or double click a Pokémon to open its card.</p><div id="prog"></div><div id="list"></div></main>
-<dialog id="notes" aria-label="Patch notes"><div class="card"><form method="dialog"><button>Close</button></form><h2>Version 2.5</h2><div class="box"><ul><li>Matching slim buttons across the app</li><li>Suggested nature and attacker and defender role on each card</li></ul></div><h2>Version 2.1</h2><div class="box"><ul><li>Caught tracker with progress bar</li><li>Filters for type, area or biome, and caught</li><li>Weaknesses and super effective types on cards</li><li>Team builder</li><li>Small tiles option</li></ul></div><h2>Version 2.0</h2><div class="box"><h3>New</h3><ul><li>Gold tech frame background, built into the app for offline use</li><li>Slimmer top bar and buttons that match the background</li></ul><h3>Fixed</h3><ul><li>The background stays in place while you scroll</li><li>Pictures that fail to load are tried again and no longer saved as broken</li></ul></div><h2>Version 1.5</h2><div class="box"><h3>New</h3><ul><li>Area markers repositioned to match the new maps</li><li>New map images for Galar, Isle of Armor, Crown Tundra, Paldea, Kitakami and the Terarium</li><li>Maps are saved for offline use</li><li>Tap a map to zoom in or out</li></ul><h3>Improved</h3><ul><li>All maps for the game show when no area marker matches, including offline</li><li>Location details you have opened are saved for offline use</li></ul><h3>Known limitations</h3><ul><li>Marker positions are approximate</li><li>New location details need an internet connection the first time</li></ul></div><h2>Version 1.2</h2><div class="box"><h3>New</h3><ul><li>Spawn map on each Pokémon card for Sword and Violet, including DLC areas</li><li>Location details loaded from Bulbapedia, shown under the map</li><li>Pokémon icons mark listed areas on the map</li><li>Support for your own map background images</li></ul><h3>Improved</h3><ul><li>Routes added to the Galar map</li><li>The empty spawn data message has been replaced by the map and location details</li></ul><h3>Known limitations</h3><ul><li>Maps are simplified and marker positions are approximate</li><li>Locations need an internet connection to load</li></ul></div></div></dialog>
+<dialog id="notes" aria-label="Patch notes"><div class="card"><form method="dialog"><button>Close</button></form><h2>Version 3.0</h2><div class="box"><ul><li>EV and IV guide and calculator on every card</li><li>Move cards on double tap, quick look on long press, move list as buttons</li><li>Gold, type-tinted cards, with auras for Legendary, Mythical, Pseudo-legendary, Ultra Beast and Paradox</li><li>Form picker with pictures</li><li>New type icons and type filter</li><li>Slimmer glowing progress bar</li></ul></div><h2>Version 2.5</h2><div class="box"><ul><li>Matching slim buttons across the app</li><li>Suggested nature and attacker and defender role on each card</li></ul></div><h2>Version 2.1</h2><div class="box"><ul><li>Caught tracker with progress bar</li><li>Filters for type, area or biome, and caught</li><li>Weaknesses and super effective types on cards</li><li>Team builder</li><li>Small tiles option</li></ul></div><h2>Version 2.0</h2><div class="box"><h3>New</h3><ul><li>Gold tech frame background, built into the app for offline use</li><li>Slimmer top bar and buttons that match the background</li></ul><h3>Fixed</h3><ul><li>The background stays in place while you scroll</li><li>Pictures that fail to load are tried again and no longer saved as broken</li></ul></div><h2>Version 1.5</h2><div class="box"><h3>New</h3><ul><li>Area markers repositioned to match the new maps</li><li>New map images for Galar, Isle of Armor, Crown Tundra, Paldea, Kitakami and the Terarium</li><li>Maps are saved for offline use</li><li>Tap a map to zoom in or out</li></ul><h3>Improved</h3><ul><li>All maps for the game show when no area marker matches, including offline</li><li>Location details you have opened are saved for offline use</li></ul><h3>Known limitations</h3><ul><li>Marker positions are approximate</li><li>New location details need an internet connection the first time</li></ul></div><h2>Version 1.2</h2><div class="box"><h3>New</h3><ul><li>Spawn map on each Pokémon card for Sword and Violet, including DLC areas</li><li>Location details loaded from Bulbapedia, shown under the map</li><li>Pokémon icons mark listed areas on the map</li><li>Support for your own map background images</li></ul><h3>Improved</h3><ul><li>Routes added to the Galar map</li><li>The empty spawn data message has been replaced by the map and location details</li></ul><h3>Known limitations</h3><ul><li>Maps are simplified and marker positions are approximate</li><li>Locations need an internet connection to load</li></ul></div></div></dialog>
 <dialog id="team" aria-label="My team"><div class="card"><form method="dialog"><button>Close</button></form><h2>My team</h2><div class="box" id="teambody"></div></div></dialog>
+<dialog id="movecard" aria-label="Move card"></dialog>
 <dialog id="detail" aria-label="Pokémon card"></dialog>
 <script>
 const API='https://pokeapi.co/api/v2/';
@@ -134,12 +210,15 @@ const get=u=>{u=u.startsWith('http')?u:API+u;return cache[u]||(cache[u]=fetch(u)
 const fail=el=>el.innerHTML='<div class="box" style="color:#17202b"><form method="dialog"><button>Close</button></form>Couldn’t load data. Check your internet connection and choose the game or Pokémon again.</div>';
 let entries=[],token=0,io,last={};
 const TC={normal:'#a8a878',fire:'#ff6a2b',water:'#3d9bff',electric:'#ffd21f',grass:'#53c94b',ice:'#7fe3ee',fighting:'#d0402f',poison:'#b04fc0',ground:'#d9a84e',flying:'#96a8ff',psychic:'#ff4f8b',bug:'#a6c417',rock:'#b8a040',ghost:'#7b62b8',dragon:'#6f45ff',dark:'#7a6155',steel:'#a8bccf',fairy:'#ff99d6'};
-const IC={normal:'⭐',fire:'🔥',water:'💧',electric:'⚡',grass:'🍃',ice:'❄️',fighting:'🥊',poison:'☠️',ground:'⛰️',flying:'🪶',psychic:'🔮',bug:'🐛',rock:'🪨',ghost:'👻',dragon:'🐉',dark:'🌙',steel:'⚙️',fairy:'🧚'};
+const IC=Object.fromEntries(Object.keys(TC).map(t=>[t,`<img class="ti" alt="" src="types/Pokemon_Type_Icon_${t[0].toUpperCase()+t.slice(1)}.png">`]));
+const typeUrl=t=>`url("types/Pokemon_Type_Icon_${t[0].toUpperCase()+t.slice(1)}.png")`;
 const art=p=>p.sprites.other?.['official-artwork']?.front_default||p.sprites.front_default||'';
 const shiny=p=>p.sprites.other?.['official-artwork']?.front_shiny||p.sprites.front_shiny||'';
 const PSEUDO=['dragonite','tyranitar','salamence','metagross','garchomp','hydreigon','goodra','kommo-o','dragapult','baxcalibur'];
+const ULTRA=['nihilego','buzzwole','pheromosa','xurkitree','celesteela','kartana','guzzlord','poipole','naganadel','stakataka','blacephalon'];
+const PARADOX=['great-tusk','scream-tail','brute-bonnet','flutter-mane','slither-wing','sandy-shocks','iron-treads','iron-bundle','iron-hands','iron-jugulis','iron-moth','iron-thorns','roaring-moon','iron-valiant','walking-wake','iron-leaves','gouging-fire','raging-bolt','iron-boulder','iron-crown'];
 const badges=p=>p.types.map(x=>`<span class="type" style="--t:${TC[x.type.name]}">${IC[x.type.name]} ${x.type.name}</span>`).join('');
-function paint(el,p){el.style.setProperty('--i',`"${p.types.map(x=>IC[x.type.name]).join(' ')}"`);el.style.setProperty('--c',TC[p.types[0].type.name]);el.style.setProperty('--d',TC[p.types.at(-1).type.name])}
+function paint(el,p){el.style.setProperty('--i1',typeUrl(p.types[0].type.name));el.style.setProperty('--i2',p.types[1]?typeUrl(p.types[1].type.name):'none');el.style.setProperty('--c',TC[p.types[0].type.name]);el.style.setProperty('--d',TC[p.types.at(-1).type.name])}
 async function fill(b){try{const p=await get('pokemon/'+b.dataset.id);paint(b,p);b.classList.add('in');b.querySelectorAll('img').forEach((i,n)=>{const u=n?shiny(p):art(p);if(u){let tries=0;i.crossOrigin='anonymous';i.onload=()=>i.hidden=false;i.onerror=()=>{i.hidden=true;if(tries++<3)setTimeout(()=>i.src=u+'?retry='+tries,2000*tries)};i.src=u}});b.querySelector('span').innerHTML=badges(p)}catch(e){b.querySelector('span').textContent='Not loaded';io.observe(b)}}
 
 function setGame(){const g=$('game').value;document.body.className=g;
@@ -217,6 +296,13 @@ if(!failed)remember(game,sp,where);
 const note=failed?'Couldn’t load locations from Bulbapedia. Use the Serebii link below.':found.length?'Tap a map to zoom. Pokémon icons show listed areas. Positions are approximate.':rows.length?'No pin matches this entry. Read the location details below.':'No location found for this game. Check the Serebii link below.';
 box.innerHTML=`<p>${note}</p>${(found.length?found:maps).map(m=>m.html).join('')}${rows.map(r=>`<p><b>${esc(r[0])}:</b> ${esc(r[1])}</p>`).join('')}${failed?'':`<p><small>Location text from <a href="https://bulbapedia.bulbagarden.net/wiki/${encodeURIComponent(en+' (Pokémon)')}" target="_blank" rel="noopener">Bulbapedia</a> (CC BY-NC-SA).</small></p>`}`}
 
+const formName=n=>cap(n).replace(/\bGmax\b/,'Gigantamax');
+// Form picker: sits under the pictures, and each form's small image loads when the list is opened
+function wireForms(name,p,el){const box=el.querySelector('.forms');if(!box)return;el.querySelector('.art').after(box);
+const btn=box.querySelector('.fbtn'),list=box.querySelector('.flist');let loaded=false;
+btn.onclick=()=>{list.hidden=!list.hidden;btn.setAttribute('aria-expanded',!list.hidden);if(loaded)return;loaded=true;
+list.querySelectorAll('button').forEach(async b=>{try{const f=await get('pokemon/'+b.dataset.f),u=f.sprites.front_default||art(f);if(u){const i=b.querySelector('img');i.src=u;i.hidden=false}}catch(e){loaded=false}})};
+list.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f===p.name){list.hidden=true;btn.setAttribute('aria-expanded','false')}else show(name,b.dataset.f)}}
 async function show(name,form){const t=++token,g=G[$('game').value],el=$('detail');el.className='';el.innerHTML='<div class="card">Loading…</div>';if(!el.open)el.showModal();
 try{const s=await get('pokemon-species/'+name);
 const p=await get('pokemon/'+(form||s.varieties.find(v=>v.is_default).pokemon.name));
@@ -228,13 +314,13 @@ const flav=s.flavor_text_entries.filter(f=>f.language.name==='en').reverse();
 const text=(flav.find(f=>f.version.name===$('game').value)||flav[0]||{}).flavor_text||'';
 const moves=[];for(const m of p.moves)for(const v of m.version_group_details)if(v.version_group.name===g.vg)moves.push([v.move_learn_method.name,v.level_learned_at,m.move.name]);
 moves.sort((a,b)=>a[0].localeCompare(b[0])||a[1]-b[1]||a[2].localeCompare(b[2]));
-const rare=s.is_mythical?'Mythical':s.is_legendary?'Legendary':PSEUDO.includes(s.name)?'Pseudo-legendary':s.capture_rate<=45?'Hard to catch':s.capture_rate<=120?'Medium to catch':'Easy to catch';
+const rare=s.is_mythical?'Mythical':s.is_legendary?'Legendary':ULTRA.includes(s.name)?'Ultra Beast':PARADOX.includes(s.name)?'Paradox':PSEUDO.includes(s.name)?'Pseudo-legendary':s.capture_rate<=45?'Hard to catch':s.capture_rate<=120?'Medium to catch':'Easy to catch';
 const spots=enc.flatMap(a=>a.version_details.filter(v=>v.version.name===$('game').value).map(v=>`<tr><td>${nice(a.location_area.name)}</td><td>${v.max_chance}%</td></tr>`));
-paint(el,p);el.className=s.is_mythical?'holo myth':s.is_legendary?'holo leg':PSEUDO.includes(s.name)?'holo pseudo':'';const hp=p.stats.find(x=>x.stat.name==='hp').base_stat;
+paint(el,p);el.className=s.is_mythical?'holo myth':s.is_legendary?'holo leg':ULTRA.includes(s.name)?'holo ultra':PARADOX.includes(s.name)?'holo para':PSEUDO.includes(s.name)?'holo pseudo':'';const hp=p.stats.find(x=>x.stat.name==='hp').base_stat;
 el.innerHTML=`<div class="card"><button id="close">Close</button>
 <div class="top"><h2>${en}</h2><b>${hp} HP</b></div><div>${badges(p)}</div>
 <div class="art"><figure><img crossorigin="anonymous" src="${art(p)}" alt="${en}"><figcaption>Regular</figcaption></figure><figure><img crossorigin="anonymous" src="${shiny(p)}" alt="Shiny ${en}"><figcaption>✨ Shiny</figcaption></figure></div>
-${s.varieties.length>1?`<select id="form" aria-label="Form">${s.varieties.map(v=>`<option ${v.pokemon.name===p.name?'selected':''}>${v.pokemon.name}</option>`).join('')}</select>`:''}
+${s.varieties.length>1?`<div class="forms"><button type="button" class="fbtn" aria-expanded="false"><img alt="" crossorigin="anonymous" src="${p.sprites.front_default||art(p)}"><span>${formName(p.name)}</span><i aria-hidden="true">▾</i></button><div class="flist" hidden>${s.varieties.map(v=>`<button type="button" data-f="${v.pokemon.name}" aria-pressed="${v.pokemon.name===p.name}"><img alt="" crossorigin="anonymous" hidden><span>${formName(v.pokemon.name)}</span></button>`).join('')}</div></div>`:''}
 <div class="box">${p.height/10} m, ${p.weight/10} kg.<br><i>${text.replace(/\s+/g,' ')}</i></div>
 <div class="box"><h3>Spawns and rarity</h3><p>${rare} (catch rate ${s.capture_rate} of 255).</p>
 <div id="spawnmap"><p>Loading map…</p></div>
@@ -244,13 +330,13 @@ ${spots.length?`<table><tr><th>Location</th><th>Max chance</th></tr>${spots.join
 <div class="box"><h3>Stats and abilities</h3><table>${p.stats.map(x=>`<tr><td>${nice(x.stat.name)}</td><td>${x.base_stat}</td><td><div class="stat"><i style="width:${Math.min(100,x.base_stat/2.55)}%"></i></div></td></tr>`).join('')}</table>
 <p>Abilities: ${p.abilities.map(a=>nice(a.ability.name)+(a.is_hidden?' (hidden)':'')).join(', ')}</p>
 <p>Egg groups: ${s.egg_groups.map(x=>nice(x.name)).join(', ')}. Base friendship: ${s.base_happiness??'unknown'}.</p></div>
-<div class="box"><h3>Moves</h3>${moves.length?`<table><tr><th>Move</th><th>Learned by</th></tr>${moves.map(m=>`<tr class="mv" data-m="${m[2]}"><td><span class="mi">•</span> ${nice(m[2])} <span class="mt"></span></td><td>${m[0]==='level-up'?(m[1]?'Level '+m[1]:'Level up or evolution'):nice(m[0])}</td></tr>`).join('')}</table>`:'No move data for this game. Check Serebii.'}</div></div>`;
+<div class="box"><h3>Moves</h3><p><small>Long press a move for a quick look. Double tap or double click for details.</small></p>${moves.length?`<table class="mvt"><tr><th>Move</th><th>Learned by</th></tr>${moves.map(m=>`<tr class="mv" tabindex="0" data-m="${m[2]}"><td><span class="mi">•</span> ${nice(m[2])} <span class="mt"></span></td><td>${m[0]==='level-up'?(m[1]?'Level '+m[1]:'Level up or evolution'):nice(m[0])}</td></tr>`).join('')}</table>`:'No move data for this game. Check Serebii.'}</div></div>`;
 $('close').onclick=()=>el.close();extra(s,p,el);
 showMap(en,$('game').value,$('spawnmap'),t,p.sprites.versions?.['generation-viii']?.icons?.front_default||p.sprites.front_default||art(p));
 el.querySelectorAll('.mv').forEach(async r=>{try{const n=(await get('move/'+r.dataset.m)).type.name;
-r.style.setProperty('--m',TC[n]||'#8995a3');r.querySelector('.mi').textContent=IC[n]||'•';
+r.style.setProperty('--m',TC[n]||'#8995a3');r.querySelector('.mi').innerHTML=IC[n]||'•';
 r.querySelector('.mt').innerHTML=`<span class="type" style="--t:${TC[n]||'#8995a3'}">${n}</span>`}catch(e){}});
-if($('form'))$('form').onchange=e=>show(name,e.target.value)}catch(e){if(t===token)fail(el)}}
+wireForms(name,p,el)}catch(e){if(t===token)fail(el)}}
 
 $('detail').addEventListener('click',e=>e.target.closest('.map')?.classList.toggle('zoom'));
 $('notesbtn').onclick=()=>$('notes').showModal();
@@ -259,6 +345,54 @@ $('list').onclick=e=>{const b=e.target.closest('.tile');if(!b)return;
 document.querySelector('.sel')?.classList.remove('sel');b.classList.add('sel');
 const now=Date.now();if(e.detail===0||(last.b===b&&now-last.t<450)){last={};show(b.dataset.s)}else last={b,t:now}};
 $('detail').onclose=()=>token++;
+// Double tap, double click or Enter on a move opens its card
+let moveAsk=0,press=null;
+async function showMove(name){const el=$('movecard');if(el.open)return;const t=++moveAsk,g=$('game').value,vg=G[g].vg;
+const shut='<button type="button" class="shut" aria-label="Close">✕</button>';
+const ready=()=>el.querySelector('.shut').onclick=()=>el.close();
+el.style.setProperty('--c','#b98a24');el.style.setProperty('--d','#b98a24');
+el.innerHTML=`<div class="card">${shut}<p>Loading…</p></div>`;ready();el.showModal();
+try{const m=await get('move/'+name);if(t!==moveAsk)return;
+const v={power:m.power,accuracy:m.accuracy,pp:m.pp,effect_chance:m.effect_chance,type:m.type};
+// past_values holds what a move was before a later game changed it
+if(g==='sword')for(const o of (m.past_values||[]).filter(o=>o.version_group.name==='scarlet-violet'))for(const k in v)if(o[k]!=null)v[k]=o[k];
+const type=v.type.name,en=(m.names.find(n=>n.language.name==='en')||m).name;
+el.style.setProperty('--c',TC[type]||'#8995a3');el.style.setProperty('--d',TC[type]||'#8995a3');
+const flav=m.flavor_text_entries.filter(f=>f.language.name==='en'),text=(flav.find(f=>f.version_group.name===vg)||flav.at(-1)||{}).flavor_text||'No description available.';
+const effect=((m.effect_entries.find(e=>e.language.name==='en')||{}).effect||'').replace(/\$effect_chance/g,v.effect_chance??'');
+const x=m.meta||{},pct=n=>n?n+'%':null;
+const rows=[['Category',cap(m.damage_class.name)],['Max PP',v.pp>1?v.pp+Math.floor(v.pp/5)*3:v.pp],['Priority',m.priority],['Target',cap(m.target.name)],
+['Effect chance',pct(v.effect_chance)],['Status condition',x.ailment&&x.ailment.name!=='none'?cap(x.ailment.name):null],['Hits',x.min_hits?x.min_hits+' to '+x.max_hits:null],['Drain',x.drain>0?x.drain+'%':null],['Recoil',x.drain<0?-x.drain+'%':null],['Healing',pct(x.healing)],['Flinch chance',pct(x.flinch_chance)],['Extra critical stage',x.crit_rate||null],
+['Stat changes',(m.stat_changes||[]).map(c=>(c.change>0?'+':'')+c.change+' '+cap(c.stat.name)).join(', ')||null]].filter(r=>r[1]!=null);
+const big=[['Power',v.power??'—'],['Accuracy',v.accuracy?v.accuracy+'%':'—'],['PP',v.pp??'—']];
+el.innerHTML=`<div class="card">${shut}<div class="orb" aria-hidden="true">${IC[type]}</div><h2>${en}</h2><span class="type" style="--t:${TC[type]}">${type}</span>
+<p class="desc">${text.replace(/\s+/g,' ')}</p><div class="big">${big.map(r=>`<div><b>${r[1]}</b><small>${r[0]}</small></div>`).join('')}</div>
+<dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>${effect?`<p class="desc"><small>${effect.replace(/\s+/g,' ')}</small></p>`:''}</div>`;ready()}
+catch(e){if(t!==moveAsk)return;el.innerHTML=`<div class="card">${shut}<p>Couldn’t load this move. Check your internet connection and try again.</p></div>`;ready()}}
+$('movecard').onclose=()=>moveAsk++;
+let tap={},hold=null,held=false,bubbleAsk=0;
+function dropBubble(){bubbleAsk++;$('detail').querySelector('.bubble')?.remove()}
+const stopHold=()=>{clearTimeout(hold?.id);hold=null};
+async function bubble(row){stopHold();held=true;tap={};dropBubble();const t=bubbleAsk,g=$('game').value;
+const b=document.createElement('div');b.className='bubble';b.setAttribute('role','status');b.style.setProperty('--c','#b98a24');b.textContent='Loading…';$('detail').append(b);
+const place=()=>{const r=row.getBoundingClientRect(),up=r.top-b.offsetHeight-10;b.style.left=Math.max(8,Math.min(innerWidth-218,r.left+r.width/2-105))+'px';b.style.top=(up>8?up:r.bottom+10)+'px'};place();
+try{const m=await get('move/'+row.dataset.m);if(t!==bubbleAsk)return;
+const v={power:m.power,accuracy:m.accuracy,type:m.type};
+if(g==='sword')for(const o of (m.past_values||[]).filter(o=>o.version_group.name==='scarlet-violet'))for(const k in v)if(o[k]!=null)v[k]=o[k];
+const type=v.type.name,en=(m.names.find(n=>n.language.name==='en')||m).name,kind=m.damage_class.name;
+b.style.setProperty('--c',TC[type]||'#8995a3');
+b.innerHTML=`<b>${en}</b><span class="type" style="--t:${TC[type]}">${IC[type]} ${type}</span> <small>${{physical:'⚔️',special:'🔮',status:'✨'}[kind]||''} ${cap(kind)}</small><div><span><b>${v.power??'—'}</b><small>Power</small></span><span><b>${v.accuracy?v.accuracy+'%':'—'}</b><small>Accuracy</small></span></div>`}
+catch(e){if(t!==bubbleAsk)return;b.textContent='Couldn’t load this move.'}place()}
+$('detail').addEventListener('pointerdown',e=>{stopHold();dropBubble();held=false;const r=e.target.closest('.mv');if(!r||e.button)return;
+hold={x:e.clientX,y:e.clientY,id:setTimeout(()=>bubble(r),500)}});
+$('detail').addEventListener('pointermove',e=>{if(hold&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>10)stopHold()});
+for(const n of ['pointerup','pointercancel','pointerleave'])$('detail').addEventListener(n,stopHold);
+$('detail').addEventListener('contextmenu',e=>{const r=e.target.closest('.mv');if(r){e.preventDefault();if(!held)bubble(r)}});
+$('detail').addEventListener('scroll',()=>{stopHold();dropBubble()},true);
+$('detail').addEventListener('close',()=>{stopHold();dropBubble()});
+$('detail').addEventListener('click',e=>{const r=e.target.closest('.mv');if(!r)return;if(held){held=false;return}const now=Date.now();
+if(tap.r===r&&now-tap.t<450){tap={};showMove(r.dataset.m)}else tap={r,t:now}});
+$('detail').addEventListener('keydown',e=>{const r=e.target.closest('.mv');if(r&&e.key==='Enter')showMove(r.dataset.m)});
 setGame();
 </script><script>
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -326,8 +460,17 @@ $('teambody').innerHTML=(team.map((m,i)=>`<div class="member"><b>${nice(m.n)}</b
 $('teambtn').onclick=()=>{showTeam();$('team').showModal()};
 $('teambody').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;team.splice(+i,1);keep('team',team);showTeam()};
 $('fbtn').onclick=()=>$('filters').hidden=!$('filters').hidden;
-$('ftype').innerHTML='<option value="">Any type</option>'+Object.keys(CH).map(t=>`<option value="${t}">${IC[t]} ${t}</option>`).join('');
+$('ftype').innerHTML='<option value="">Any type</option>'+Object.keys(CH).map(t=>`<option value="${t}">${t}</option>`).join('');
 $('ftype').onchange=async()=>{const t=$('ftype').value;try{typeIds=t?new Set((await get('type/'+t)).pokemon.map(x=>+x.pokemon.url.split('/').at(-2))):null;draw()}catch(e){$('ftype').value='';typeIds=null;draw();alert('Connect to the internet to load this type once.')}};
+const typeLabel=t=>t?`${IC[t]}<span>${t}</span>`:'<span>Any type</span>';
+function paintPick(){const v=$('ftype').value;$('tbtnf').innerHTML=typeLabel(v)+'<i aria-hidden="true">▾</i>';$('tlist').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===v))}
+function openPick(o){$('tlist').hidden=!o;$('tbtnf').setAttribute('aria-expanded',o)}
+$('tlist').innerHTML=['',...Object.keys(CH)].map(t=>`<button type="button" data-t="${t}" style="--t:${TC[t]||'#b98a24'}">${typeLabel(t)}</button>`).join('');
+$('tbtnf').onclick=()=>openPick($('tlist').hidden);
+$('tlist').onclick=async e=>{const b=e.target.closest('button');if(!b)return;openPick(false);$('ftype').value=b.dataset.t;paintPick();await $('ftype').onchange();paintPick()};
+document.addEventListener('click',e=>{if(!e.target.closest('#tpick'))openPick(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openPick(false)});
+paintPick();
 $('farea').onchange=$('fcaught').onchange=()=>draw();$('q').oninput=()=>draw();
 $('small').checked=load('small',false);const size=()=>{$('list').classList.toggle('three',$('small').checked);keep('small',$('small').checked)};$('small').onchange=size;size();
 $('game').addEventListener('change',areaList);areaList();

@@ -1,5 +1,22 @@
 # Galar and Paldea Pokédex
 
+## Version 3.0
+
+### New
+- EV and IV guide, suggested spread and stat calculator on every Pokémon card
+- Move card (double tap or double click) with full move details
+- Quick move bubble on long press
+- Special auras for Ultra Beasts (shadow purple) and Paradox Pokémon (gold)
+- Form picker under the pictures, with an image for each form
+- Image type icons across the app, saved for offline use
+- Type filter picker with icons
+
+### Improved
+- Slimmer progress bar with a golden glow
+- Every card has a bold gold edge and a type-tinted dark background
+- Legendary, mythical and pseudo-legendary cards have a stronger aura and a new shimmer
+- Move list is tighter, with button-style rows
+
 ## Version 2.5
 
 ### New
