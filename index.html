@@ -99,7 +99,7 @@ header option{background:#1d1c19;color:#f1dca7}
 .type.glow{margin:4px;box-shadow:0 0 10px 2px var(--t);text-shadow:0 0 6px var(--t),0 1px 2px #000,0 0 2px #000}
 .match h3,.acts{margin-top:8px}.acts{display:flex;gap:8px}.acts button{flex:1}
 #filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;color:#f1dca7;font-size:.8rem}#filters[hidden]{display:none}header #filters input{width:auto;height:auto}#filters small{grid-column:1/-1}
-#prog{color:#f7e08a;margin-bottom:12px}#prog progress{display:block;width:100%;accent-color:#d8ae45}
+:is(#prog,#shbar){color:#f7e08a;margin-bottom:12px}:is(#prog,#shbar) progress{display:block;width:100%;accent-color:#d8ae45}
 .tile{position:relative}.tile .catch{position:absolute;top:2px;right:2px;z-index:2;width:30px;height:30px;line-height:28px;text-align:center;font-style:normal;border-radius:50%;border:1px solid #c9a35a;background:#000a;color:#666}.tile .catch.on{background:#2f9e44;color:#fff;box-shadow:0 0 10px #51e06c}
 #list.three{grid-template-columns:repeat(3,1fr);gap:10px}#list.three .tile b{font-size:.7rem}#list.three .type{font-size:.55rem}
 .member{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0;text-transform:capitalize}
@@ -109,11 +109,11 @@ dialog option{background:#1d1c19;color:#f1dca7}
 .acts{display:flex;gap:12px;margin:14px 0}
 #form{display:block;width:100%;margin:0 0 14px}
 .member button{margin-left:auto}
-#prog{display:flex;flex-direction:column;gap:6px;margin:0 2px 18px;font-size:.85rem;letter-spacing:.03em;color:#f7e08a}
-#prog progress{-webkit-appearance:none;appearance:none;display:block;width:100%;height:9px;border:1px solid #b98a24;border-radius:9px;overflow:hidden;background:#0c0c0c;box-shadow:0 0 9px 1px #ffcc4459}
-#prog progress::-webkit-progress-bar{background:#0c0c0c}
-#prog progress::-webkit-progress-value{background:linear-gradient(90deg,#8a641a,#d8ae45 55%,#fff3b8);border-radius:9px;transition:width .4s}
-#prog progress::-moz-progress-bar{background:linear-gradient(90deg,#8a641a,#d8ae45 55%,#fff3b8);border-radius:9px}
+:is(#prog,#shbar){display:flex;flex-direction:column;gap:6px;margin:0 2px 18px;font-size:.85rem;letter-spacing:.03em;color:#f7e08a}
+:is(#prog,#shbar) progress{-webkit-appearance:none;appearance:none;display:block;width:100%;height:9px;border:1px solid #b98a24;border-radius:9px;overflow:hidden;background:#0c0c0c;box-shadow:0 0 9px 1px #ffcc4459}
+:is(#prog,#shbar) progress::-webkit-progress-bar{background:#0c0c0c}
+:is(#prog,#shbar) progress::-webkit-progress-value{background:linear-gradient(90deg,#8a641a,#d8ae45 55%,#fff3b8);border-radius:9px;transition:width .4s}
+:is(#prog,#shbar) progress::-moz-progress-bar{background:linear-gradient(90deg,#8a641a,#d8ae45 55%,#fff3b8);border-radius:9px}
 .ev p{font-weight:400;margin:6px 0}.ev th,.ev td{padding:4px 2px}.ev input{width:100%;min-width:0;padding:4px;font-size:.85rem;text-align:center}
 .ev td input{max-width:64px}.ev .opts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.ev .opts input{width:64px;flex:none}.ev select{padding:5px 8px;font-size:.85rem}
 .ev .over{color:#b00020;font-weight:700}
@@ -252,7 +252,6 @@ dialog[open]>.card{animation:rise35 .28s cubic-bezier(.2,.8,.2,1)}
 #cmp{max-width:min(94vw,520px);width:100%}
 #cmp input{width:100%;box-sizing:border-box}
 #cmp table{width:100%;text-align:center}#cmp .win{color:#7dff9b;font-weight:800}
-#shbar{color:#f7e08a;margin:6px 0}#shbar progress{display:block;width:100%;height:8px;accent-color:#f7e08a}
 .tile .mark{font-style:normal;font-size:.7rem;color:#f7e08a}
 </style></head><body>
 <header><div class="bar"><span class="lens"></span><h1>Pokédex Ultra</h1></div>
@@ -582,7 +581,7 @@ const box=h.parentElement;box.innerHTML='<h3>Evolution</h3>'+node(tree)+(tree.ev
 box.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.dataset.n))}
 // shiny tracker
 function shinyBar(){const all=typeof entries==='undefined'||!entries?[]:entries,n=all.filter(e=>shinies[ck(e.pokemon_species.name)]).length;
-$('shbar').innerHTML=`✨ ${n} of ${all.length} shiny<progress max="${all.length||1}" value="${n}"></progress>`}
+$('shbar').innerHTML=`${n} of ${all.length} shiny<progress max="${all.length||1}" value="${n}"></progress>`}
 function wireShiny(name,el){const acts=el.querySelector('.acts');if(!acts)return;const b=document.createElement('button');
 const paint=()=>b.textContent=shinies[ck(name)]?'✨ Shiny caught ✓':'✨ Mark shiny';
 b.onclick=()=>{const k=ck(name);if(shinies[k])delete shinies[k];else shinies[k]=1;keep('shiny',shinies);paint();arrange()};paint();acts.append(b)}
