@@ -191,6 +191,20 @@ dialog.holo.ultra::after{box-shadow:inset 0 0 10px 3px #000,inset 0 0 30px 7px #
 #tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:7px;margin-top:8px;padding:8px;max-height:45vh;overflow-y:auto;border:1px solid #b98a24;border-radius:16px;background:#0b0b0d;box-shadow:0 0 12px #ffcc4440}
 #tlist[hidden]{display:none}#tlist button{padding:6px 8px;font-size:.85rem;box-shadow:none;border-color:color-mix(in srgb,var(--t) 55%,#c9a35a)}
 #tlist button[aria-pressed=true]{background:color-mix(in srgb,var(--t) 35%,#121216);box-shadow:0 0 9px var(--t)}
+/* tidier type badges; no oversized type artwork on cards */
+.card::before,.card h3::after{content:none}
+.type{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:2px 8px 2px 3px;border-radius:99px;line-height:1.3;vertical-align:middle;box-shadow:0 0 4px var(--t)}
+.type:not(:has(.ti)){padding-left:8px}
+.type .ti{width:1.25em;height:1.25em;margin:0;box-shadow:none}
+/* tiles: .tile img is for Pokémon art, so keep type icons square */
+.tile .type .ti{width:1.25em;height:1.25em;flex:none;transform:none}
+.tile>span{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+/* small tiles: grow to fit instead of clipping */
+#list.three .tile{aspect-ratio:auto;justify-content:flex-start;gap:3px;padding:5px 3px 7px}
+#list.three .pair{flex:none;height:48px}
+#list.three .tile small{font-size:.65rem;line-height:22px}
+#list.three .tile .catch{width:22px;height:22px;line-height:20px;font-size:.7rem}
+#list.three .type{font-size:.6rem;padding:1px 6px 1px 2px}
 </style></head><body>
 <header><div class="bar"><span class="lens"></span><h1>Galar and Paldea Pokédex</h1></div>
 <div class="bar"><select id="game" aria-label="Game"><option value="sword">Sword + DLC</option><option value="violet">Violet + DLC</option></select>
