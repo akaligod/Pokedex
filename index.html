@@ -80,12 +80,13 @@ dialog[open]::backdrop{animation:fade .3s}@keyframes fade{from{opacity:0}}
 .map text{fill:#fff;font-size:4px;text-anchor:middle;paint-order:stroke;stroke:#10202c;stroke-width:1px;text-transform:none}
 .map .hit circle{fill:#fff;stroke:#ff2d2d;stroke-width:1}.map .road{fill:none;stroke:#e8d9a0;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.map .hit text{fill:#ffe566;font-size:5px}
 @media(prefers-reduced-motion:no-preference){.map .hit circle{animation:ping 1.2s ease-in-out infinite}@keyframes ping{50%{stroke:#ffe566;stroke-width:3}}}
+.mapwrap{overflow:auto;max-height:70vh}.mapwrap .map{cursor:zoom-in}.mapwrap .map.zoom{width:250%;max-width:none;max-height:none;cursor:zoom-out}
 </style></head><body>
 <header><div class="bar"><span class="lens"></span><h1>Galar and Paldea Pokédex</h1></div>
 <div class="bar"><select id="game" aria-label="Game"><option value="sword">Sword + DLC</option><option value="violet">Violet + DLC</option></select>
 <select id="dex" aria-label="Area"></select><input id="q" type="search" placeholder="Search by name or number" aria-label="Search"><button id="notesbtn">Patch notes</button></div></header>
 <main><p>Double tap or double click a Pokémon to open its card.</p><div id="list"></div></main>
-<dialog id="notes" aria-label="Patch notes"><div class="card"><form method="dialog"><button>Close</button></form><h2>Version 1.2</h2><div class="box"><h3>New</h3><ul><li>Spawn map on each Pokémon card for Sword and Violet, including DLC areas</li><li>Location details loaded from Bulbapedia, shown under the map</li><li>Pokémon icons mark listed areas on the map</li><li>Support for your own map background images</li></ul><h3>Improved</h3><ul><li>Routes added to the Galar map</li><li>The empty spawn data message has been replaced by the map and location details</li></ul><h3>Known limitations</h3><ul><li>Maps are simplified and marker positions are approximate</li><li>Locations need an internet connection to load</li></ul></div></div></dialog>
+<dialog id="notes" aria-label="Patch notes"><div class="card"><form method="dialog"><button>Close</button></form><h2>Version 1.5</h2><div class="box"><h3>New</h3><ul><li>New map images for Galar, Isle of Armor, Crown Tundra, Paldea, Kitakami and the Terarium</li><li>Maps are saved for offline use</li><li>Tap a map to zoom in or out</li></ul><h3>Improved</h3><ul><li>All maps for the game show when no area marker matches, including offline</li><li>Location details you have opened are saved for offline use</li></ul><h3>Known limitations</h3><ul><li>Markers may not line up with the new maps yet</li><li>New location details need an internet connection the first time</li></ul></div><h2>Version 1.2</h2><div class="box"><h3>New</h3><ul><li>Spawn map on each Pokémon card for Sword and Violet, including DLC areas</li><li>Location details loaded from Bulbapedia, shown under the map</li><li>Pokémon icons mark listed areas on the map</li><li>Support for your own map background images</li></ul><h3>Improved</h3><ul><li>Routes added to the Galar map</li><li>The empty spawn data message has been replaced by the map and location details</li></ul><h3>Known limitations</h3><ul><li>Maps are simplified and marker positions are approximate</li><li>Locations need an internet connection to load</li></ul></div></div></dialog>
 <dialog id="detail" aria-label="Pokémon card"></dialog>
 <script>
 const API='https://pokeapi.co/api/v2/';
@@ -154,9 +155,10 @@ Paldea:[100,100,[['Mesagoza',50,68],['South Province',47,81],['West Province',21
 Kitakami:[100,100,[['Mossui Town',45,88],['Apple Hills',27,73],['Kitakami Road',58,76],['Loyalty Plaza',44,66],['Reveler\'s Road',70,63],['Oni Mountain',50,44],['Wistful Fields',74,47],['Timeless Woods',76,19],['Paradise Barrens',27,20],['Infernal Pass',31,37],['Crystal Pool',50,28],['Mossfell Confluence',65,32],['Fellhorn Gorge',23,54],['Chilling Waterhead',43,56]]],
 'Blueberry Academy':[100,100,[['Savanna Biome',68,70],['Coastal Biome',32,70],['Canyon Biome',68,32],['Polar Biome',32,32]]]}};
 const ROADS={Galar:'M54 151L42 140L32 129L52 129L42 93L56 101L58 115L40 108L65 92L76 81L63 58L83 66M56 101L49 52L28 60L20 47L13 59M49 52L36 49L31 38L44 31L62 32L76 29L50 20L50 9'};
+const FILES={Galar:'galar.jpg','Isle of Armor':'Isleofarmor.jpeg','Crown Tundra':'Crowntandra.jpeg',Paldea:'Paldea.jpeg',Kitakami:'Kitakami.jpeg','Blueberry Academy':'terarium.jpg'};
 function drawMap(name,[w,h,pins],where,icon){let hits=0;const dots=pins.map(([l,x,y,re])=>{const hit=new RegExp('(?:'+(re||l)+')(?!\\d)','i').test(where);if(hit)hits++;
 return {hit,svg:`<g class="${hit?'hit':''}"><circle cx="${x}" cy="${y}" r="${hit?6:1.3}"/>${hit?`<image href="${icon}" x="${x-7}" y="${y-8}" width="14" height="14"/><text x="${Math.min(w-18,Math.max(18,x))}" y="${y+11}">${l}</text>`:''}<title>${l}</title></g>`}});
-return {hits,html:`<b>${name}</b><svg class="map" viewBox="0 0 ${w} ${h}" role="img" aria-label="${name} map"><path class="land" d="M${w*.5} 2 C${w*.85} ${h*.02} ${w*.98} ${h*.25} ${w*.93} ${h*.45} S${w*.97} ${h*.85} ${w*.65} ${h*.97} S${w*.05} ${h*.95} ${w*.08} ${h*.65} S${w*.02} ${h*.08} ${w*.5} 2Z"/>${ROADS[name]?`<path class="road" d="${ROADS[name]}"/>`:''}<image href="map-${name.toLowerCase().replace(/ /g,'-')}.png" width="${w}" height="${h}" preserveAspectRatio="none" onerror="this.remove()"/>${dots.sort((a,b)=>a.hit-b.hit).map(d=>d.svg).join('')}</svg>`}}
+return {hits,html:`<b>${name}</b><div class="mapwrap"><svg class="map" viewBox="0 0 ${w} ${h}" role="img" aria-label="${name} map"><path class="land" d="M${w*.5} 2 C${w*.85} ${h*.02} ${w*.98} ${h*.25} ${w*.93} ${h*.45} S${w*.97} ${h*.85} ${w*.65} ${h*.97} S${w*.05} ${h*.95} ${w*.08} ${h*.65} S${w*.02} ${h*.08} ${w*.5} 2Z"/>${ROADS[name]?`<path class="road" d="${ROADS[name]}"/>`:''}<image href="maps/${FILES[name]}" width="${w}" height="${h}" preserveAspectRatio="none" onerror="this.remove()"/>${dots.sort((a,b)=>a.hit-b.hit).map(d=>d.svg).join('')}</svg></div>`}}
 async function wiki(q){const k='wiki:'+q;if(cache[k])return cache[k];
 const r=await fetch('https://bulbapedia.bulbagarden.net/w/api.php?format=json&origin=*&redirects=1&action=parse&'+q);const j=await r.json();if(!j.parse)throw Error('wiki');return cache[k]=j.parse}
 async function locations(en,game){const page='page='+encodeURIComponent(en+' (Pokémon)');
@@ -171,8 +173,8 @@ async function showMap(en,game,box,t,icon){const esc=x=>x.replace(/&/g,'&amp;').
 try{rows=await locations(en,game)}catch(e){failed=true}
 if(t!==token||!box.isConnected)return;
 const where=rows.map(r=>r[1]).join(' · '),maps=Object.entries(MAPS[game]).map(([n,m])=>drawMap(n,m,where,icon)),found=maps.filter(m=>m.hits);
-const note=failed?'Couldn’t load locations from Bulbapedia. Use the Serebii link below.':found.length?'Pokémon icons show listed areas. Positions are approximate.':rows.length?'No pin matches this entry. Read the location details below.':'No location found for this game. Check the Serebii link below.';
-box.innerHTML=`<p>${note}</p>${(found.length?found:maps.slice(0,1)).map(m=>m.html).join('')}${rows.map(r=>`<p><b>${esc(r[0])}:</b> ${esc(r[1])}</p>`).join('')}${failed?'':`<p><small>Location text from <a href="https://bulbapedia.bulbagarden.net/wiki/${encodeURIComponent(en+' (Pokémon)')}" target="_blank" rel="noopener">Bulbapedia</a> (CC BY-NC-SA).</small></p>`}`}
+const note=failed?'Couldn’t load locations from Bulbapedia. Use the Serebii link below.':found.length?'Tap a map to zoom. Pokémon icons show listed areas. Positions are approximate.':rows.length?'No pin matches this entry. Read the location details below.':'No location found for this game. Check the Serebii link below.';
+box.innerHTML=`<p>${note}</p>${(found.length?found:maps).map(m=>m.html).join('')}${rows.map(r=>`<p><b>${esc(r[0])}:</b> ${esc(r[1])}</p>`).join('')}${failed?'':`<p><small>Location text from <a href="https://bulbapedia.bulbagarden.net/wiki/${encodeURIComponent(en+' (Pokémon)')}" target="_blank" rel="noopener">Bulbapedia</a> (CC BY-NC-SA).</small></p>`}`}
 
 async function show(name,form){const t=++token,g=G[$('game').value],el=$('detail');el.className='';el.innerHTML='<div class="card">Loading…</div>';if(!el.open)el.showModal();
 try{const s=await get('pokemon-species/'+name);
@@ -209,6 +211,7 @@ r.style.setProperty('--m',TC[n]||'#8995a3');r.querySelector('.mi').textContent=I
 r.querySelector('.mt').innerHTML=`<span class="type" style="--t:${TC[n]||'#8995a3'}">${n}</span>`}catch(e){}});
 if($('form'))$('form').onchange=e=>show(name,e.target.value)}catch(e){if(t===token)fail(el)}}
 
+$('detail').addEventListener('click',e=>e.target.closest('.map')?.classList.toggle('zoom'));
 $('notesbtn').onclick=()=>$('notes').showModal();
 $('game').onchange=setGame;$('dex').onchange=loadDex;$('q').oninput=draw;
 $('list').onclick=e=>{const b=e.target.closest('.tile');if(!b)return;

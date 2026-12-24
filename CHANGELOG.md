@@ -1,5 +1,20 @@
 # Galar and Paldea Pokédex
 
+## Version 1.5
+
+### New
+- New map images for Galar, Isle of Armor, Crown Tundra, Paldea, Kitakami and the Terarium
+- Maps are saved for offline use
+- Tap a map to zoom in or out
+
+### Improved
+- All maps for the game show when no area marker matches, including offline
+- Location details you have opened are saved for offline use
+
+### Known limitations
+- Markers may not line up with the new maps yet
+- New location details need an internet connection the first time
+
 ## Version 1.2
 
 ### New
