@@ -83,8 +83,9 @@ dialog[open]::backdrop{animation:fade .3s}@keyframes fade{from{opacity:0}}
 </style></head><body>
 <header><div class="bar"><span class="lens"></span><h1>Galar and Paldea Pokédex</h1></div>
 <div class="bar"><select id="game" aria-label="Game"><option value="sword">Sword + DLC</option><option value="violet">Violet + DLC</option></select>
-<select id="dex" aria-label="Area"></select><input id="q" type="search" placeholder="Search by name or number" aria-label="Search"></div></header>
+<select id="dex" aria-label="Area"></select><input id="q" type="search" placeholder="Search by name or number" aria-label="Search"><button id="notesbtn">Patch notes</button></div></header>
 <main><p>Double tap or double click a Pokémon to open its card.</p><div id="list"></div></main>
+<dialog id="notes" aria-label="Patch notes"><div class="card"><form method="dialog"><button>Close</button></form><h2>Version 1.2</h2><div class="box"><h3>New</h3><ul><li>Spawn map on each Pokémon card for Sword and Violet, including DLC areas</li><li>Location details loaded from Bulbapedia, shown under the map</li><li>Pokémon icons mark listed areas on the map</li><li>Support for your own map background images</li></ul><h3>Improved</h3><ul><li>Routes added to the Galar map</li><li>The empty spawn data message has been replaced by the map and location details</li></ul><h3>Known limitations</h3><ul><li>Maps are simplified and marker positions are approximate</li><li>Locations need an internet connection to load</li></ul></div></div></dialog>
 <dialog id="detail" aria-label="Pokémon card"></dialog>
 <script>
 const API='https://pokeapi.co/api/v2/';
@@ -208,6 +209,7 @@ r.style.setProperty('--m',TC[n]||'#8995a3');r.querySelector('.mi').textContent=I
 r.querySelector('.mt').innerHTML=`<span class="type" style="--t:${TC[n]||'#8995a3'}">${n}</span>`}catch(e){}});
 if($('form'))$('form').onchange=e=>show(name,e.target.value)}catch(e){if(t===token)fail(el)}}
 
+$('notesbtn').onclick=()=>$('notes').showModal();
 $('game').onchange=setGame;$('dex').onchange=loadDex;$('q').oninput=draw;
 $('list').onclick=e=>{const b=e.target.closest('.tile');if(!b)return;
 document.querySelector('.sel')?.classList.remove('sel');b.classList.add('sel');
