@@ -2,9 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;800&display=swap">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="icon-192.png">
-<title>Galar and Paldea Pokédex</title>
+<title>Pokédex Ultra</title>
 <style>
 :root{--a:#1678c8;--ink:#eef4fb;--steel:linear-gradient(160deg,#f4f7fa,#9aa6b4 45%,#dfe5ec 60%,#798695)}
 body.violet{--a:#8338c4}
@@ -205,13 +206,25 @@ dialog.holo.ultra::after{box-shadow:inset 0 0 10px 3px #000,inset 0 0 30px 7px #
 #list.three .tile small{font-size:.65rem;line-height:22px}
 #list.three .tile .catch{width:22px;height:22px;line-height:20px;font-size:.7rem}
 #list.three .type{font-size:.6rem;padding:1px 6px 1px 2px}
+/* Pokédex Ultra: one black and gold theme */
+body,button,input,select{font-family:"Exo 2",system-ui,sans-serif}
+header{background:#0c0b09}
+header h1{font-size:1.25rem;font-weight:800;letter-spacing:.06em}
+#detail h2,#detail h3{font-weight:800;letter-spacing:.03em;color:#f7e08a}
+#detail{touch-action:pan-y pinch-zoom}
+#detail .card{background:radial-gradient(120% 420px at 50% 0,color-mix(in srgb,var(--c,#b98a24) 24%,transparent),transparent),#0b0b0d;color:#f3e7c2}
+#detail .box,#detail .art{background:linear-gradient(160deg,#1c1b18,#09090a)!important;border:1px solid #c9a35a!important;border-radius:16px}
+.swipenav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#detail .swipenav button{margin:0;padding:8px 10px;color:#fbeeb8;background:#121216;border:1px solid #c9a35a;border-radius:14px;font-weight:600}
+#detail .swipenav button:disabled{opacity:.35}
+#detail #close{position:sticky;top:0;z-index:5;box-shadow:0 4px 14px #000c}
 </style></head><body>
-<header><div class="bar"><span class="lens"></span><h1>Galar and Paldea Pokédex</h1></div>
+<header><div class="bar"><span class="lens"></span><h1>Pokédex Ultra</h1></div>
 <div class="bar"><select id="game" aria-label="Game"><option value="sword">Sword + DLC</option><option value="violet">Violet + DLC</option></select>
 <select id="dex" aria-label="Area"></select><input id="q" type="search" placeholder="Name or number" aria-label="Search"><button id="fbtn">Filters</button><button id="teambtn">My team</button><button id="notesbtn">Patch notes</button></div>
 <div id="filters" hidden><select id="ftype" aria-label="Type" hidden></select><div id="tpick"><button type="button" id="tbtnf" aria-expanded="false"></button><div id="tlist" hidden></div></div><select id="farea" aria-label="Area or biome"></select><select id="fcaught" aria-label="Caught"><option value="">Caught or not</option><option value="y">Caught</option><option value="n">Not caught</option></select><label><input id="small" type="checkbox"> Small tiles</label><small>Area filter covers Pokémon whose cards you have opened.</small></div></header>
 <main><p>Double tap or double click a Pokémon to open its card.</p><div id="prog"></div><div id="list"></div></main>
-<dialog id="notes" aria-label="Patch notes"><div class="card"><form method="dialog"><button>Close</button></form><h2>Version 3.0</h2><div class="box"><ul><li>EV and IV guide and calculator on every card</li><li>Move cards on double tap, quick look on long press, move list as buttons</li><li>Gold, type-tinted cards, with auras for Legendary, Mythical, Pseudo-legendary, Ultra Beast and Paradox</li><li>Form picker with pictures</li><li>New type icons and type filter</li><li>Slimmer glowing progress bar</li></ul></div><h2>Version 2.5</h2><div class="box"><ul><li>Matching slim buttons across the app</li><li>Suggested nature and attacker and defender role on each card</li></ul></div><h2>Version 2.1</h2><div class="box"><ul><li>Caught tracker with progress bar</li><li>Filters for type, area or biome, and caught</li><li>Weaknesses and super effective types on cards</li><li>Team builder</li><li>Small tiles option</li></ul></div><h2>Version 2.0</h2><div class="box"><h3>New</h3><ul><li>Gold tech frame background, built into the app for offline use</li><li>Slimmer top bar and buttons that match the background</li></ul><h3>Fixed</h3><ul><li>The background stays in place while you scroll</li><li>Pictures that fail to load are tried again and no longer saved as broken</li></ul></div><h2>Version 1.5</h2><div class="box"><h3>New</h3><ul><li>Area markers repositioned to match the new maps</li><li>New map images for Galar, Isle of Armor, Crown Tundra, Paldea, Kitakami and the Terarium</li><li>Maps are saved for offline use</li><li>Tap a map to zoom in or out</li></ul><h3>Improved</h3><ul><li>All maps for the game show when no area marker matches, including offline</li><li>Location details you have opened are saved for offline use</li></ul><h3>Known limitations</h3><ul><li>Marker positions are approximate</li><li>New location details need an internet connection the first time</li></ul></div><h2>Version 1.2</h2><div class="box"><h3>New</h3><ul><li>Spawn map on each Pokémon card for Sword and Violet, including DLC areas</li><li>Location details loaded from Bulbapedia, shown under the map</li><li>Pokémon icons mark listed areas on the map</li><li>Support for your own map background images</li></ul><h3>Improved</h3><ul><li>Routes added to the Galar map</li><li>The empty spawn data message has been replaced by the map and location details</li></ul><h3>Known limitations</h3><ul><li>Maps are simplified and marker positions are approximate</li><li>Locations need an internet connection to load</li></ul></div></div></dialog>
+<dialog id="notes" aria-label="Patch notes"><div class="card"><form method="dialog"><button>Close</button></form><h2>Version 3.2</h2><div class="box"><ul><li>New name: Pokédex Ultra</li><li>Swipe left or right on a card to move through forms and evolutions, or tap the buttons</li><li>New black and gold look with a sleeker font</li><li>Smaller, tidier type icons and small tiles that fit their badges</li><li>Close button stays in view and cards slide when you swipe</li><li>Updates now load sooner</li></ul></div><h2>Version 3.0</h2><div class="box"><ul><li>EV and IV guide and calculator on every card</li><li>Move cards on double tap, quick look on long press, move list as buttons</li><li>Gold, type-tinted cards, with auras for Legendary, Mythical, Pseudo-legendary, Ultra Beast and Paradox</li><li>Form picker with pictures</li><li>New type icons and type filter</li><li>Slimmer glowing progress bar</li></ul></div><h2>Version 2.5</h2><div class="box"><ul><li>Matching slim buttons across the app</li><li>Suggested nature and attacker and defender role on each card</li></ul></div><h2>Version 2.1</h2><div class="box"><ul><li>Caught tracker with progress bar</li><li>Filters for type, area or biome, and caught</li><li>Weaknesses and super effective types on cards</li><li>Team builder</li><li>Small tiles option</li></ul></div><h2>Version 2.0</h2><div class="box"><h3>New</h3><ul><li>Gold tech frame background, built into the app for offline use</li><li>Slimmer top bar and buttons that match the background</li></ul><h3>Fixed</h3><ul><li>The background stays in place while you scroll</li><li>Pictures that fail to load are tried again and no longer saved as broken</li></ul></div><h2>Version 1.5</h2><div class="box"><h3>New</h3><ul><li>Area markers repositioned to match the new maps</li><li>New map images for Galar, Isle of Armor, Crown Tundra, Paldea, Kitakami and the Terarium</li><li>Maps are saved for offline use</li><li>Tap a map to zoom in or out</li></ul><h3>Improved</h3><ul><li>All maps for the game show when no area marker matches, including offline</li><li>Location details you have opened are saved for offline use</li></ul><h3>Known limitations</h3><ul><li>Marker positions are approximate</li><li>New location details need an internet connection the first time</li></ul></div><h2>Version 1.2</h2><div class="box"><h3>New</h3><ul><li>Spawn map on each Pokémon card for Sword and Violet, including DLC areas</li><li>Location details loaded from Bulbapedia, shown under the map</li><li>Pokémon icons mark listed areas on the map</li><li>Support for your own map background images</li></ul><h3>Improved</h3><ul><li>Routes added to the Galar map</li><li>The empty spawn data message has been replaced by the map and location details</li></ul><h3>Known limitations</h3><ul><li>Maps are simplified and marker positions are approximate</li><li>Locations need an internet connection to load</li></ul></div></div></dialog>
 <dialog id="team" aria-label="My team"><div class="card"><form method="dialog"><button>Close</button></form><h2>My team</h2><div class="box" id="teambody"></div></div></dialog>
 <dialog id="movecard" aria-label="Move card"></dialog>
 <dialog id="detail" aria-label="Pokémon card"></dialog>
@@ -317,10 +330,30 @@ const btn=box.querySelector('.fbtn'),list=box.querySelector('.flist');let loaded
 btn.onclick=()=>{list.hidden=!list.hidden;btn.setAttribute('aria-expanded',!list.hidden);if(loaded)return;loaded=true;
 list.querySelectorAll('button').forEach(async b=>{try{const f=await get('pokemon/'+b.dataset.f),u=f.sprites.front_default||art(f);if(u){const i=b.querySelector('img');i.src=u;i.hidden=false}}catch(e){loaded=false}})};
 list.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f===p.name){list.hidden=true;btn.setAttribute('aria-expanded','false')}else show(name,b.dataset.f)}}
-async function show(name,form){const t=++token,g=G[$('game').value],el=$('detail');el.className='';el.innerHTML='<div class="card">Loading…</div>';if(!el.open)el.showModal();
+let slide=0;
+// swipe left: next form, then next evolution. swipe right: previous form, then previous evolution
+function wireSwipe(s,p,el,tree){const order=[],parent={};
+(function walk(n,up){if(!n)return;order.push(n.species.name);parent[n.species.name]=up;n.evolves_to.forEach(c=>walk(c,n.species.name))})(tree);
+const forms=s.varieties.slice().sort((a,b)=>b.is_default-a.is_default).map(v=>v.pokemon.name),f=forms.indexOf(p.name);
+const after=order[order.indexOf(s.name)+1],before=parent[s.name];
+const next=f<forms.length-1?[s.name,forms[f+1]]:order.includes(s.name)&&after?[after]:null;
+const prev=f>0?[s.name,forms[f-1]]:before?[before]:null;
+el.nav={prev,next};
+const label=t=>t?formName(t[1]||t[0]):'';
+const nav=document.createElement('div');nav.className='swipenav';
+nav.innerHTML=`<button type="button" ${prev?'':'disabled'}>‹ ${label(prev)||'Start'}</button><button type="button" ${next?'':'disabled'}>${label(next)||'End'} ›</button>`;
+[prev,next].forEach((t,i)=>nav.children[i].onclick=()=>{if(t){slide=i?1:-1;show(...t)}});
+el.querySelector('.art').after(nav);
+if(slide&&!matchMedia('(prefers-reduced-motion:reduce)').matches)el.querySelector('.card').animate([{transform:`translateX(${slide*60}px)`,opacity:0},{transform:'none',opacity:1}],{duration:240,easing:'ease-out'});slide=0}
+let swipe=null;
+$('detail').addEventListener('touchstart',e=>{const t=e.touches[0];swipe=e.touches.length>1||e.target.closest('input,select,.mapwrap,.flist')?null:[t.clientX,t.clientY]},{passive:true});
+$('detail').addEventListener('touchend',e=>{if(!swipe)return;const t=e.changedTouches[0],dx=t.clientX-swipe[0],dy=t.clientY-swipe[1];swipe=null;
+if(Math.abs(dx)<60||Math.abs(dx)<1.5*Math.abs(dy))return;const go=$('detail').nav?.[dx<0?'next':'prev'];if(go){$('detail').nav=null;slide=dx<0?1:-1;show(...go)}},{passive:true});
+async function show(name,form){const t=++token,g=G[$('game').value],el=$('detail');el.nav=null;el.className='';el.innerHTML='<div class="card">Loading…</div>';if(!el.open)el.showModal();
 try{const s=await get('pokemon-species/'+name);
 const p=await get('pokemon/'+(form||s.varieties.find(v=>v.is_default).pokemon.name));
-const chain=s.evolution_chain?evos((await get(s.evolution_chain.url)).chain):[];
+const tree=s.evolution_chain?(await get(s.evolution_chain.url)).chain:null;
+const chain=tree?evos(tree):[];
 const enc=await get(p.location_area_encounters);if(t!==token)return;
 const en=(s.names.find(n=>n.language.name==='en')||s).name;
 const ser=`https://www.serebii.net/${g.ser}/${en.toLowerCase().replace(/ /g,'')}/`;
@@ -350,7 +383,7 @@ showMap(en,$('game').value,$('spawnmap'),t,p.sprites.versions?.['generation-viii
 el.querySelectorAll('.mv').forEach(async r=>{try{const n=(await get('move/'+r.dataset.m)).type.name;
 r.style.setProperty('--m',TC[n]||'#8995a3');r.querySelector('.mi').innerHTML=IC[n]||'•';
 r.querySelector('.mt').innerHTML=`<span class="type" style="--t:${TC[n]||'#8995a3'}">${n}</span>`}catch(e){}});
-wireForms(name,p,el)}catch(e){if(t===token)fail(el)}}
+wireForms(name,p,el);wireSwipe(s,p,el,tree)}catch(e){if(t===token)fail(el)}}
 
 $('detail').addEventListener('click',e=>e.target.closest('.map')?.classList.toggle('zoom'));
 $('notesbtn').onclick=()=>$('notes').showModal();

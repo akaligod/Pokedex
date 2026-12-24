@@ -1,4 +1,16 @@
-# Galar and Paldea Pokédex
+# Pokédex Ultra
+
+## Version 3.2
+
+### New
+- New name: Pokédex Ultra
+- Swipe left or right on a card to move through forms and evolutions, or tap the buttons
+- New black and gold look with a sleeker font
+
+### Improved
+- Smaller, tidier type icons and small tiles that fit their badges
+- Close button stays in view and cards slide when you swipe
+- Updates now load sooner
 
 ## Version 3.0
 
