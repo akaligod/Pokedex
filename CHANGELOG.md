@@ -8,6 +8,7 @@
 
 ### Fixed
 - The background stays in place while you scroll
+- Pictures that fail to load are tried again and no longer saved as broken
 
 ## Version 1.5
 
