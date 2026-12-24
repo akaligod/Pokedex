@@ -4,6 +4,7 @@
 
 ### New
 - Gold tech frame background, built into the app for offline use
+- Slimmer top bar and buttons that match the background
 
 ### Fixed
 - The background stays in place while you scroll
