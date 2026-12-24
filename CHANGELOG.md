@@ -1,5 +1,19 @@
 # Pokédex Ultra
 
+## Version 3.5
+
+### New
+- Picture evolution line: tap a Pokémon to open it
+- Shiny tracker with its own progress bar
+- Team cards with pictures, types and attack coverage
+- Compare two Pokémon side by side
+- Suggested teammates in My team
+- Rarity filters: Legendary, Mythical, Pseudo-legendary, Ultra Beasts and Paradox
+- Megas and other forms in Compare
+- Reset filters button
+- Smoother swiping: cards follow your finger and glide between Pokémon
+- Sort by number, name or base stat
+
 ## Version 3.2
 
 ### New

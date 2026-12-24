@@ -218,13 +218,49 @@ header h1{font-size:1.25rem;font-weight:800;letter-spacing:.06em}
 #detail .swipenav button{margin:0;padding:8px 10px;color:#fbeeb8;background:#121216;border:1px solid #c9a35a;border-radius:14px;font-weight:600}
 #detail .swipenav button:disabled{opacity:.35}
 #detail #close{position:sticky;top:0;z-index:5;box-shadow:0 4px 14px #000c}
+/* layout fixes */
+#detail .evo button{display:flex;flex-direction:column;align-items:center;gap:4px;height:auto!important;max-height:none;min-width:130px;padding:8px 12px;line-height:1.3}
+.evo button img.pk{flex:none;display:block}.evo button br{display:none}
+#detail .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+#detail .acts button{height:auto!important;max-height:none;margin:0;padding:8px 4px;font-size:.8rem;line-height:1.25;white-space:normal}
+#teambody .tgrid button{height:auto!important;min-height:0;margin:6px 0 0;padding:3px 12px;font-size:.72rem;box-shadow:none}
+#sug select{width:100%;margin:4px 0 8px;text-transform:capitalize}
+/* team background and compare picker */
+#team .card{background:var(--appbg) center/100% 100% no-repeat,#0b0b0d!important;display:flex;flex-direction:column;height:86vh;box-sizing:border-box;padding:36px 38px 40px;overflow:hidden!important}
+#team .card>form,#team .card>h2{flex:none}#teambody{flex:1;min-height:0;overflow-y:auto}
+#cmp .pick,#cmp .opt,#cmp .tinted{height:auto!important;border:2px solid var(--a,#c9a35a)!important;background:linear-gradient(150deg,color-mix(in srgb,var(--a,#c9a35a) 35%,#0b0b0d),#0b0b0d 55%,color-mix(in srgb,var(--b,#c9a35a) 35%,#0b0b0d))!important}
+#cmp .pick{margin:0;min-height:56px;text-transform:capitalize}
+#plist input{margin:8px 0}#plist>div{display:grid;gap:6px;max-height:45vh;overflow-y:auto;padding:4px}
+#cmp .opt{display:flex;align-items:center;gap:8px;margin:0;padding:4px 8px;border-radius:14px;color:#fbeeb8;text-align:left}
+#cmp .opt img{width:52px;height:52px;flex:none}
+#sug select.grp{margin-bottom:0}
+/* smoother feel */
+button,select,input,.tile{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{transition:transform .12s ease-out,filter .2s,box-shadow .2s}
+button:not(.tile):active{transform:scale(.96);filter:brightness(1.15)}
+#list,#detail .card,#teambody,#plist>div{overscroll-behavior:contain;scroll-behavior:smooth}
+dialog[open]>.card{animation:rise35 .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise35{from{opacity:0;translate:0 14px}}
+@media(prefers-reduced-motion:reduce){button,dialog[open]>.card{transition:none;animation:none}}
+/* 3.5 */
+#notes .card,#cmp .card{background:#0b0b0d!important;color:#f3e7c2!important}#team h2,#team h3,#notes h2,#cmp h2,#cmp h3{color:#f7e08a}
+.g35{background:linear-gradient(160deg,#1c1b18,#09090a);border:1px solid #c9a35a;border-radius:16px;padding:8px;color:#fbeeb8;text-align:center}
+.g35 img.pk{width:84px;height:84px;object-fit:contain}
+.evo{display:flex;flex-direction:column;align-items:center;gap:6px}.evo .kids{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#detail .evo button{margin:0;text-transform:capitalize;font:inherit}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-transform:capitalize}
+#cmp{max-width:min(94vw,520px);width:100%}
+#cmp input{width:100%;box-sizing:border-box}
+#cmp table{width:100%;text-align:center}#cmp .win{color:#7dff9b;font-weight:800}
+#shbar{color:#f7e08a;margin:6px 0}#shbar progress{display:block;width:100%;height:8px;accent-color:#f7e08a}
+.tile .mark{font-style:normal;font-size:.7rem;color:#f7e08a}
 </style></head><body>
 <header><div class="bar"><span class="lens"></span><h1>Pokédex Ultra</h1></div>
 <div class="bar"><select id="game" aria-label="Game"><option value="sword">Sword + DLC</option><option value="violet">Violet + DLC</option></select>
 <select id="dex" aria-label="Area"></select><input id="q" type="search" placeholder="Name or number" aria-label="Search"><button id="fbtn">Filters</button><button id="teambtn">My team</button><button id="notesbtn">Patch notes</button></div>
 <div id="filters" hidden><select id="ftype" aria-label="Type" hidden></select><div id="tpick"><button type="button" id="tbtnf" aria-expanded="false"></button><div id="tlist" hidden></div></div><select id="farea" aria-label="Area or biome"></select><select id="fcaught" aria-label="Caught"><option value="">Caught or not</option><option value="y">Caught</option><option value="n">Not caught</option></select><label><input id="small" type="checkbox"> Small tiles</label><small>Area filter covers Pokémon whose cards you have opened.</small></div></header>
 <main><p>Double tap or double click a Pokémon to open its card.</p><div id="prog"></div><div id="list"></div></main>
-<dialog id="notes" aria-label="Patch notes"><div class="card"><form method="dialog"><button>Close</button></form><h2>Version 3.2</h2><div class="box"><ul><li>New name: Pokédex Ultra</li><li>Swipe left or right on a card to move through forms and evolutions, or tap the buttons</li><li>New black and gold look with a sleeker font</li><li>Smaller, tidier type icons and small tiles that fit their badges</li><li>Close button stays in view and cards slide when you swipe</li><li>Updates now load sooner</li></ul></div><h2>Version 3.0</h2><div class="box"><ul><li>EV and IV guide and calculator on every card</li><li>Move cards on double tap, quick look on long press, move list as buttons</li><li>Gold, type-tinted cards, with auras for Legendary, Mythical, Pseudo-legendary, Ultra Beast and Paradox</li><li>Form picker with pictures</li><li>New type icons and type filter</li><li>Slimmer glowing progress bar</li></ul></div><h2>Version 2.5</h2><div class="box"><ul><li>Matching slim buttons across the app</li><li>Suggested nature and attacker and defender role on each card</li></ul></div><h2>Version 2.1</h2><div class="box"><ul><li>Caught tracker with progress bar</li><li>Filters for type, area or biome, and caught</li><li>Weaknesses and super effective types on cards</li><li>Team builder</li><li>Small tiles option</li></ul></div><h2>Version 2.0</h2><div class="box"><h3>New</h3><ul><li>Gold tech frame background, built into the app for offline use</li><li>Slimmer top bar and buttons that match the background</li></ul><h3>Fixed</h3><ul><li>The background stays in place while you scroll</li><li>Pictures that fail to load are tried again and no longer saved as broken</li></ul></div><h2>Version 1.5</h2><div class="box"><h3>New</h3><ul><li>Area markers repositioned to match the new maps</li><li>New map images for Galar, Isle of Armor, Crown Tundra, Paldea, Kitakami and the Terarium</li><li>Maps are saved for offline use</li><li>Tap a map to zoom in or out</li></ul><h3>Improved</h3><ul><li>All maps for the game show when no area marker matches, including offline</li><li>Location details you have opened are saved for offline use</li></ul><h3>Known limitations</h3><ul><li>Marker positions are approximate</li><li>New location details need an internet connection the first time</li></ul></div><h2>Version 1.2</h2><div class="box"><h3>New</h3><ul><li>Spawn map on each Pokémon card for Sword and Violet, including DLC areas</li><li>Location details loaded from Bulbapedia, shown under the map</li><li>Pokémon icons mark listed areas on the map</li><li>Support for your own map background images</li></ul><h3>Improved</h3><ul><li>Routes added to the Galar map</li><li>The empty spawn data message has been replaced by the map and location details</li></ul><h3>Known limitations</h3><ul><li>Maps are simplified and marker positions are approximate</li><li>Locations need an internet connection to load</li></ul></div></div></dialog>
+<dialog id="notes" aria-label="Patch notes"><div class="card"><form method="dialog"><button>Close</button></form><h2>Version 3.5</h2><div class="box"><ul><li>Picture evolution line: tap a Pokémon to open it</li><li>Shiny tracker with its own progress bar</li><li>Team cards with pictures, types and attack coverage</li><li>Compare two Pokémon side by side</li><li>Suggested teammates in My team</li><li>Reset filters button</li><li>Smoother swiping and button feedback</li><li>Rarity filters, and Megas and other forms in Compare</li><li>Sort by number, name or base stat</li></ul></div><h2>Version 3.2</h2><div class="box"><ul><li>New name: Pokédex Ultra</li><li>Swipe left or right on a card to move through forms and evolutions, or tap the buttons</li><li>New black and gold look with a sleeker font</li><li>Smaller, tidier type icons and small tiles that fit their badges</li><li>Close button stays in view and cards slide when you swipe</li><li>Updates now load sooner</li></ul></div><h2>Version 3.0</h2><div class="box"><ul><li>EV and IV guide and calculator on every card</li><li>Move cards on double tap, quick look on long press, move list as buttons</li><li>Gold, type-tinted cards, with auras for Legendary, Mythical, Pseudo-legendary, Ultra Beast and Paradox</li><li>Form picker with pictures</li><li>New type icons and type filter</li><li>Slimmer glowing progress bar</li></ul></div><h2>Version 2.5</h2><div class="box"><ul><li>Matching slim buttons across the app</li><li>Suggested nature and attacker and defender role on each card</li></ul></div><h2>Version 2.1</h2><div class="box"><ul><li>Caught tracker with progress bar</li><li>Filters for type, area or biome, and caught</li><li>Weaknesses and super effective types on cards</li><li>Team builder</li><li>Small tiles option</li></ul></div><h2>Version 2.0</h2><div class="box"><h3>New</h3><ul><li>Gold tech frame background, built into the app for offline use</li><li>Slimmer top bar and buttons that match the background</li></ul><h3>Fixed</h3><ul><li>The background stays in place while you scroll</li><li>Pictures that fail to load are tried again and no longer saved as broken</li></ul></div><h2>Version 1.5</h2><div class="box"><h3>New</h3><ul><li>Area markers repositioned to match the new maps</li><li>New map images for Galar, Isle of Armor, Crown Tundra, Paldea, Kitakami and the Terarium</li><li>Maps are saved for offline use</li><li>Tap a map to zoom in or out</li></ul><h3>Improved</h3><ul><li>All maps for the game show when no area marker matches, including offline</li><li>Location details you have opened are saved for offline use</li></ul><h3>Known limitations</h3><ul><li>Marker positions are approximate</li><li>New location details need an internet connection the first time</li></ul></div><h2>Version 1.2</h2><div class="box"><h3>New</h3><ul><li>Spawn map on each Pokémon card for Sword and Violet, including DLC areas</li><li>Location details loaded from Bulbapedia, shown under the map</li><li>Pokémon icons mark listed areas on the map</li><li>Support for your own map background images</li></ul><h3>Improved</h3><ul><li>Routes added to the Galar map</li><li>The empty spawn data message has been replaced by the map and location details</li></ul><h3>Known limitations</h3><ul><li>Maps are simplified and marker positions are approximate</li><li>Locations need an internet connection to load</li></ul></div></div></dialog>
 <dialog id="team" aria-label="My team"><div class="card"><form method="dialog"><button>Close</button></form><h2>My team</h2><div class="box" id="teambody"></div></div></dialog>
 <dialog id="movecard" aria-label="Move card"></dialog>
 <dialog id="detail" aria-label="Pokémon card"></dialog>
@@ -331,6 +367,8 @@ btn.onclick=()=>{list.hidden=!list.hidden;btn.setAttribute('aria-expanded',!list
 list.querySelectorAll('button').forEach(async b=>{try{const f=await get('pokemon/'+b.dataset.f),u=f.sprites.front_default||art(f);if(u){const i=b.querySelector('img');i.src=u;i.hidden=false}}catch(e){loaded=false}})};
 list.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f===p.name){list.hidden=true;btn.setAttribute('aria-expanded','false')}else show(name,b.dataset.f)}}
 let slide=0;
+// fetch neighbours early so a swipe feels instant
+async function preload([name,form]){try{const s=await get('pokemon-species/'+name),p=await get('pokemon/'+(form||s.varieties.find(v=>v.is_default).pokemon.name));[art(p),shiny(p)].forEach(u=>{if(u){const i=new Image;i.crossOrigin='anonymous';i.src=u}})}catch(e){}}
 // swipe left: next form, then next evolution. swipe right: previous form, then previous evolution
 function wireSwipe(s,p,el,tree){const order=[],parent={};
 (function walk(n,up){if(!n)return;order.push(n.species.name);parent[n.species.name]=up;n.evolves_to.forEach(c=>walk(c,n.species.name))})(tree);
@@ -342,14 +380,26 @@ el.nav={prev,next};
 const label=t=>t?formName(t[1]||t[0]):'';
 const nav=document.createElement('div');nav.className='swipenav';
 nav.innerHTML=`<button type="button" ${prev?'':'disabled'}>‹ ${label(prev)||'Start'}</button><button type="button" ${next?'':'disabled'}>${label(next)||'End'} ›</button>`;
-[prev,next].forEach((t,i)=>nav.children[i].onclick=()=>{if(t){slide=i?1:-1;show(...t)}});
+[prev,next].forEach((t,i)=>nav.children[i].onclick=()=>t&&turn(t,i?1:-1));
+[prev,next].forEach(t=>t&&preload(t));
 el.querySelector('.art').after(nav);
-if(slide&&!matchMedia('(prefers-reduced-motion:reduce)').matches)el.querySelector('.card').animate([{transform:`translateX(${slide*60}px)`,opacity:0},{transform:'none',opacity:1}],{duration:240,easing:'ease-out'});slide=0}
+if(slide&&!matchMedia('(prefers-reduced-motion:reduce)').matches)el.querySelector('.card').animate([{transform:`translateX(${slide*48}px) scale(.985)`,opacity:0},{transform:'none',opacity:1}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'});slide=0}
 let swipe=null;
-$('detail').addEventListener('touchstart',e=>{const t=e.touches[0];swipe=e.touches.length>1||e.target.closest('input,select,.mapwrap,.flist')?null:[t.clientX,t.clientY]},{passive:true});
-$('detail').addEventListener('touchend',e=>{if(!swipe)return;const t=e.changedTouches[0],dx=t.clientX-swipe[0],dy=t.clientY-swipe[1];swipe=null;
-if(Math.abs(dx)<60||Math.abs(dx)<1.5*Math.abs(dy))return;const go=$('detail').nav?.[dx<0?'next':'prev'];if(go){$('detail').nav=null;slide=dx<0?1:-1;show(...go)}},{passive:true});
-async function show(name,form){const t=++token,g=G[$('game').value],el=$('detail');el.nav=null;el.className='';el.innerHTML='<div class="card">Loading…</div>';if(!el.open)el.showModal();
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,card=()=>$('detail').querySelector('.card');
+const settle=()=>{const c=card();if(!c)return;c.style.transition='transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s';c.style.transform=c.style.opacity=''};
+$('detail').addEventListener('touchstart',e=>{const t=e.touches[0];swipe=e.touches.length>1||e.target.closest('input,select,.mapwrap,.flist')?null:{x:t.clientX,y:t.clientY}},{passive:true});
+$('detail').addEventListener('touchmove',e=>{if(!swipe)return;if(e.touches.length>1){swipe=null;return settle()}
+const t=e.touches[0],dx=t.clientX-swipe.x,dy=t.clientY-swipe.y;
+swipe.side??=Math.abs(dx)>10||Math.abs(dy)>10?Math.abs(dx)>1.5*Math.abs(dy):undefined;
+const c=card();if(!swipe.side||!c||calm())return;const pull=dx*($('detail').nav?.[dx<0?'next':'prev']?.4:.12);
+c.style.transition='none';c.style.transform=`translateX(${pull}px)`;c.style.opacity=1-Math.min(.3,Math.abs(pull)/400)},{passive:true});
+$('detail').addEventListener('touchcancel',()=>{swipe=null;settle()});
+$('detail').addEventListener('touchend',e=>{if(!swipe)return;const t=e.changedTouches[0],dx=t.clientX-swipe.x,dy=t.clientY-swipe.y;swipe=null;
+const go=Math.abs(dx)>=60&&Math.abs(dx)>=1.5*Math.abs(dy)&&$('detail').nav?.[dx<0?'next':'prev'];
+if(!go)return settle();turn(go,dx<0?1:-1)},{passive:true});
+function turn(go,dir){$('detail').nav=null;slide=dir;const c=card();
+if(c&&!calm()){c.style.transition='transform .18s ease-in,opacity .18s';c.style.transform=`translateX(${-dir*70}px)`;c.style.opacity=.25}show(...go)}
+async function show(name,form){const t=++token,g=G[$('game').value],el=$('detail');el.nav=null;if(!el.open){el.className='';el.innerHTML='<div class="card">Loading…</div>';el.showModal()}
 try{const s=await get('pokemon-species/'+name);
 const p=await get('pokemon/'+(form||s.varieties.find(v=>v.is_default).pokemon.name));
 const tree=s.evolution_chain?(await get(s.evolution_chain.url)).chain:null;
@@ -383,7 +433,7 @@ showMap(en,$('game').value,$('spawnmap'),t,p.sprites.versions?.['generation-viii
 el.querySelectorAll('.mv').forEach(async r=>{try{const n=(await get('move/'+r.dataset.m)).type.name;
 r.style.setProperty('--m',TC[n]||'#8995a3');r.querySelector('.mi').innerHTML=IC[n]||'•';
 r.querySelector('.mt').innerHTML=`<span class="type" style="--t:${TC[n]||'#8995a3'}">${n}</span>`}catch(e){}});
-wireForms(name,p,el);wireSwipe(s,p,el,tree)}catch(e){if(t===token)fail(el)}}
+wireForms(name,p,el);wireSwipe(s,p,el,tree);wireEvo(tree,el);wireShiny(s.name,el)}catch(e){if(t===token)fail(el)}}
 
 $('detail').addEventListener('click',e=>e.target.closest('.map')?.classList.toggle('zoom'));
 $('notesbtn').onclick=()=>$('notes').showModal();
@@ -521,5 +571,101 @@ paintPick();
 $('farea').onchange=$('fcaught').onchange=()=>draw();$('q').oninput=()=>draw();
 $('small').checked=load('small',false);const size=()=>{$('list').classList.toggle('three',$('small').checked);keep('small',$('small').checked)};$('small').onchange=size;size();
 $('game').addEventListener('change',areaList);areaList();
-</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</script><script>
+let shinies=load('shiny',{}),stats=load('stats',null),order='num';
+const pic=id=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+const sid=u=>u.split('/').filter(Boolean).at(-1);
+// picture evolution line
+function wireEvo(tree,el){const h=[...el.querySelectorAll('.box h3')].find(x=>x.textContent==='Evolution');if(!h||!tree)return;
+const node=(n,how='')=>`<div class="evo">${how?`<small>↓ ${how}</small>`:''}<button type="button" class="g35" data-n="${n.species.name}"><img class="pk" alt="" src="${pic(sid(n.species.url))}"><br>${cap(n.species.name)}</button><div class="kids">${n.evolves_to.map(c=>node(c,[...new Set(c.evolution_details.map(evoText))].join(' or '))).join('')}</div></div>`;
+const box=h.parentElement;box.innerHTML='<h3>Evolution</h3>'+node(tree)+(tree.evolves_to.length?'':'<p>Does not evolve.</p>');
+box.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.dataset.n))}
+// shiny tracker
+function shinyBar(){const all=typeof entries==='undefined'||!entries?[]:entries,n=all.filter(e=>shinies[ck(e.pokemon_species.name)]).length;
+$('shbar').innerHTML=`✨ ${n} of ${all.length} shiny<progress max="${all.length||1}" value="${n}"></progress>`}
+function wireShiny(name,el){const acts=el.querySelector('.acts');if(!acts)return;const b=document.createElement('button');
+const paint=()=>b.textContent=shinies[ck(name)]?'✨ Shiny caught ✓':'✨ Mark shiny';
+b.onclick=()=>{const k=ck(name);if(shinies[k])delete shinies[k];else shinies[k]=1;keep('shiny',shinies);paint();arrange()};paint();acts.append(b)}
+// sorting and shiny marks
+const watch=new MutationObserver(()=>arrange());
+function arrange(){watch.disconnect();const list=$('list'),tiles=[...list.querySelectorAll('.tile')];
+const val=t=>stats?.[t.dataset.id]?.[order]??0;
+const num=t=>parseInt(t.querySelector('small').textContent.slice(1));
+tiles.sort((a,b)=>order==='num'?num(a)-num(b):order==='name'?a.dataset.s.localeCompare(b.dataset.s):val(b)-val(a)).forEach(t=>{
+t.querySelector('.mark')?.remove();const m=[shinies[ck(t.dataset.s)]?'✨':'',order!=='num'&&order!=='name'?val(t)||'':''].join(' ').trim();
+if(m)t.querySelector('b').insertAdjacentHTML('afterend',`<i class="mark">${m}</i>`);list.append(t)});
+const r=$('frar')?.value;tiles.forEach(t=>t.style.display=!r||GROUPS[r].includes(t.dataset.s)?'':'none');
+if($('norar'))$('norar').hidden=!r||!tiles.length||tiles.some(t=>!t.style.display);
+shinyBar();watch.observe(list,{childList:true})}
+async function loadStats(){if(stats)return;const r=await fetch('https://graphql.pokeapi.co/v1beta2',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({query:'{pokemon(where:{is_default:{_eq:true}}){pokemon_species_id pokemonstats{base_stat stat{name}}}}'})});
+const j=await r.json();stats=Object.fromEntries(j.data.pokemon.map(p=>[p.pokemon_species_id,Object.fromEntries(p.pokemonstats.map(x=>[x.stat.name,x.base_stat]))]));keep('stats',stats)}
+const STATS=['hp','attack','defense','special-attack','special-defense','speed'];
+$('filters').insertAdjacentHTML('beforeend',`<select id="sort" aria-label="Sort"><option value="num">Sort: number</option><option value="name">Sort: name</option>${STATS.map(k=>`<option value="${k}">Sort: ${nice(k)}</option>`).join('')}</select>`);
+$('sort').onchange=async e=>{const v=e.target.value;if(v!=='num'&&v!=='name')try{await loadStats()}catch(x){e.target.value=order;alert('Connect to the internet to load stats once.');return}order=v;arrange()};
+$('list').insertAdjacentHTML('beforebegin','<div id="shbar"></div>');arrange();
+// team cards and coverage
+showTeam=function(){const types=Object.keys(CH),bad=types.filter(a=>team.filter(m=>mult(a,m.t)>1).length>team.filter(m=>mult(a,m.t)<1).length);
+const hit=types.filter(d=>team.some(m=>m.t.some(a=>mult(a,[d])>1))),miss=types.filter(d=>!hit.includes(d));
+const row=(h,l)=>`<h3>${h}</h3>${l.map(t=>chip(t)).join('')||'None'}`;
+$('teambody').innerHTML=team.length?`<div class="tgrid">${team.map((m,i)=>`<div class="g35" style="border-color:${TC[m.t[0]]}"><img class="pk" alt="" data-p="${m.n}"><br><b>${nice(m.n)}</b><div>${m.t.map(t=>chip(t)).join('')}</div><button data-i="${i}">Remove</button></div>`).join('')}</div>${row('Hits hard',hit)}${row('Cannot hit hard',miss)}${row('Struggles against',bad)}`:'<p>Open a Pokémon card and tap Add to team.</p>';
+$('teambody').querySelectorAll('[data-p]').forEach(async i=>{try{const s=await get('pokemon-species/'+i.dataset.p);i.src=pic(s.id)}catch(e){}})};
+// suggested teammates
+let all=null,group='';
+async function loadAll(){all??=(await get('pokemon-species?limit=2000')).results.map(x=>({n:x.name,id:sid(x.url)}))}
+const GROUPS={leg:'articuno zapdos moltres mewtwo raikou entei suicune lugia ho-oh regirock regice registeel latias latios kyogre groudon rayquaza uxie mesprit azelf dialga palkia heatran regigigas giratina cresselia cobalion terrakion virizion tornadus thundurus reshiram zekrom landorus kyurem xerneas yveltal zygarde type-null silvally tapu-koko tapu-lele tapu-bulu tapu-fini cosmog cosmoem solgaleo lunala necrozma zacian zamazenta eternatus kubfu urshifu regieleki regidrago glastrier spectrier calyrex enamorus wo-chien chien-pao ting-lu chi-yu koraidon miraidon okidogi munkidori fezandipiti ogerpon terapagos'.split(' '),myth:'mew celebi jirachi deoxys phione manaphy darkrai shaymin arceus victini keldeo meloetta genesect diancie hoopa volcanion magearna marshadow zeraora meltan melmetal zarude pecharunt'.split(' '),pseudo:PSEUDO,ultra:ULTRA,para:PARADOX};
+let typeMap=null;
+async function loadTypes(){if(typeMap)return;const m={};await Promise.all(Object.keys(CH).map(async t=>(await get('type/'+t)).pokemon.forEach(x=>(m[sid(x.pokemon.url)]??=[])[x.slot-1]=t)));typeMap=m}
+const baseTeam=showTeam;let asked=0;
+showTeam=async function(){baseTeam();const t=++asked;if(!team.length||team.length>5)return;
+$('teambody').insertAdjacentHTML('beforeend','<div id="sug"><h3>Suggested teammates</h3><p>Loading…</p></div>');const box=$('sug');
+try{await loadTypes()}catch(e){box.querySelector('p').textContent='Connect to the internet to load suggestions.';return}
+try{await loadStats()}catch(e){}
+if(t!==asked||!box.isConnected)return;
+const types=Object.keys(CH),have=new Set(team.map(m=>m.n));
+const miss=types.filter(d=>!team.some(m=>m.t.some(a=>mult(a,[d])>1)));
+const net=a=>team.filter(m=>mult(a,m.t)>1).length-team.filter(m=>mult(a,m.t)<1).length;
+try{await loadAll()}catch(e){box.querySelector('p').textContent='Connect to the internet to load suggestions.';return}
+if(t!==asked||!box.isConnected)return;
+const inGroup=n=>!group||GROUPS[group].includes(n);
+const list=all.map(({n,id})=>{const ty=typeMap[id]?.filter(Boolean);if(!ty||have.has(n)||!inGroup(n))return null;
+const adds=miss.filter(d=>ty.some(a=>mult(a,[d])>1)).length;
+const guard=types.reduce((v,a)=>{const x=mult(a,ty),w=net(a);return v+(x<1&&w>0?2:x>1&&w>=0?-1:0)},0);
+const total=Object.values(stats?.[id]||{}).reduce((a,b)=>a+b,0);
+return {n,ty,adds,score:adds*2+guard+total/40}}).filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,10);
+box.innerHTML=`<h3>Suggested teammates</h3><select class="grp" aria-label="Rarity">${[['','All Pokémon'],['leg','Legendary'],['myth','Mythical'],['ultra','Ultra Beasts'],['para','Paradox'],['pseudo','Pseudo-legendary']].map(([v,l])=>`<option value="${v}" ${v===group?'selected':''}>${l}</option>`).join('')}</select><select class="who" aria-label="Suggested teammates">${list.map((c,i)=>`<option value="${i}">${nice(c.n)} (${c.ty.join(' / ')}), hits ${c.adds} new</option>`).join('')}</select><div></div><button type="button">Add to team</button><p><small>Ranked by type coverage${stats?' and base stats':' only'}.</small></p>`;
+box.querySelector('.grp').onchange=e=>{group=e.target.value;showTeam()};
+if(!list.length){box.querySelector('.who').innerHTML='<option>None found</option>';box.querySelector('button').disabled=true;return}
+const sel=box.querySelector('.who'),show1=()=>box.querySelector('div').innerHTML=list[sel.value].ty.map(x=>chip(x)).join('');sel.onchange=show1;show1();
+box.querySelector('button').onclick=()=>{const c=list[sel.value];team.push({n:c.n,t:c.ty});keep('team',team);showTeam()}};
+// rarity filter
+$('filters').insertAdjacentHTML('beforeend','<select id="frar" aria-label="Rarity"><option value="">Any rarity</option><option value="leg">Legendary</option><option value="myth">Mythical</option><option value="pseudo">Pseudo-legendary</option><option value="ultra">Ultra Beasts</option><option value="para">Paradox</option></select>');
+$('list').insertAdjacentHTML('beforebegin','<p id="norar" hidden>None of these in this list. Try “All Pokémon in this game” or another game.</p>');
+$('frar').onchange=()=>arrange();
+// reset filters
+$('notesbtn').insertAdjacentHTML('afterend','<button type="button" id="resetbtn">Reset filters</button>');
+$('resetbtn').onclick=()=>{['q','ftype','farea','fcaught','frar'].forEach(i=>$(i).value='');$('sort').value=order='num';typeIds=null;paintPick();$('tlist').hidden=true;draw();arrange()};
+// compare
+document.body.insertAdjacentHTML('beforeend','<dialog id="cmp" aria-label="Compare"><div class="card"><form method="dialog"><button>Close</button></form><h2>Compare</h2><div class="tgrid"><button type="button" class="g35 pick">Choose first ▾</button><button type="button" class="g35 pick">Choose second ▾</button></div><div id="plist" hidden><input type="search" placeholder="Search name or number" aria-label="Search"><div></div></div><div id="cmpout"></div></div></dialog>');
+$('teambtn').insertAdjacentHTML('afterend','<button id="cmpbtn">Compare</button>');
+const small=id=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+const tint=ty=>`--a:${TC[ty?.[0]]||'#c9a35a'};--b:${TC[ty?.at(-1)]||'#c9a35a'}`;
+let side=0,run=0,forms=null;const chosen=[];
+async function loadForms(){forms??=(await get('pokemon?limit=2000')).results.map(x=>({n:x.name,id:sid(x.url)}))}
+const plist=$('plist'),grid=plist.lastElementChild,find=plist.firstElementChild,picks=[...$('cmp').querySelectorAll('.pick')];
+function options(){const q=find.value.toLowerCase().trim().replace(/ /g,'-');
+grid.innerHTML=forms.filter(x=>x.n.includes(q)||x.id===q).map(x=>{const ty=typeMap[x.id]?.filter(Boolean)||[];return `<button type="button" class="opt" data-id="${x.id}" style="${tint(ty)}"><img alt="" loading="lazy" src="${small(x.id)}" onerror="this.onerror=null;this.src=pic(${x.id})"><span><b>${formName(x.n)}</b><br>${ty.map(t=>chip(t)).join('')}</span></button>`}).join('')||'No match.'}
+$('cmpbtn').onclick=()=>$('cmp').showModal();
+picks.forEach((b,i)=>b.onclick=async()=>{if(!plist.hidden&&side===i){plist.hidden=true;return}side=i;plist.hidden=false;find.value='';grid.textContent='Loading…';
+try{await Promise.all([loadForms(),loadTypes()]);options()}catch(e){grid.textContent='Connect to the internet to load the list.'}});
+find.oninput=()=>forms&&typeMap&&options();
+grid.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const x=forms.find(x=>x.id===b.dataset.id),ty=typeMap[x.id].filter(Boolean);chosen[side]=x.n;plist.hidden=true;
+picks[side].style.cssText=tint(ty);picks[side].innerHTML=`<img class="pk" alt="" src="${pic(x.id)}"><br><b>${formName(x.n)}</b><div>${ty.map(t=>chip(t)).join('')}</div>`;compare()};
+async function compare(){const t=++run;if(!chosen[0]||!chosen[1])return;$('cmpout').textContent='Loading…';
+try{const two=await Promise.all(chosen.map(n=>get('pokemon/'+n)));if(t!==run)return;
+const v=(p,k)=>p.stats.find(x=>x.stat.name===k).base_stat;
+$('cmpout').innerHTML=`<div class="box"><table>${STATS.map(k=>`<tr>${[0,1].map(i=>`<td class="${v(two[i],k)>v(two[1-i],k)?'win':''}">${v(two[i],k)}</td>`).join(`<th>${nice(k)}</th>`)}</tr>`).join('')}</table></div><h3>Weak to</h3><div class="tgrid">${two.map(p=>{const ty=p.types.map(x=>x.type.name);return `<div class="g35 tinted" style="${tint(ty)}">${Object.keys(CH).filter(a=>mult(a,ty)>1).map(a=>chip(a)).join('')}</div>`}).join('')}</div>`}catch(e){if(t===run)$('cmpout').textContent='Could not load. Check your connection.'}}
+// app background on My team
+document.documentElement.style.setProperty('--appbg',getComputedStyle(document.body,'::before').backgroundImage);
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body></html>
