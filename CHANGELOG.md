@@ -3,6 +3,7 @@
 ## Version 2.5
 
 ### New
+- Matching slim buttons across the app, with more space between them
 - Suggested nature and attacker and defender role on each card, with stat icons and colors
 
 ## Version 2.1
