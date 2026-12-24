@@ -11,6 +11,7 @@
 - Rarity filters: Legendary, Mythical, Pseudo-legendary, Ultra Beasts and Paradox
 - Megas and other forms in Compare
 - Reset filters button
+- Slimmer header with a Menu button
 - Smoother swiping: cards follow your finger and glide between Pokémon
 - Sort by number, name or base stat
 
