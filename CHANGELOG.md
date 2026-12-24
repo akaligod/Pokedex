@@ -4,6 +4,7 @@
 
 ### New
 - New map images for Galar, Isle of Armor, Crown Tundra, Paldea, Kitakami and the Terarium
+- Area markers repositioned to match the new maps
 - Maps are saved for offline use
 - Tap a map to zoom in or out
 
@@ -12,7 +13,7 @@
 - Location details you have opened are saved for offline use
 
 ### Known limitations
-- Markers may not line up with the new maps yet
+- Marker positions are approximate
 - New location details need an internet connection the first time
 
 ## Version 1.2
