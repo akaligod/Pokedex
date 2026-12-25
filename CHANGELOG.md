@@ -1,5 +1,21 @@
 # Pokédex Ultra
 
+## Version 4.1: New tools
+
+- Rarity filter and aura glow on the spawn map
+- Wishlist with its own filter
+- Pokémon cries on each card
+- Story, Raids and Online team slots
+- Back up and restore your progress
+- Item pictures are now saved for offline use
+- The app font now stays when you are offline
+- What can I catch here?, by area
+- Counter finder using your caught Pokémon
+- Catch chance calculator
+- All Pokémon and stat sorting can work offline after first use
+- Saved Pokémon data refreshes in the background
+- New Android icon that crops better
+
 ## Version 4.0: The big update
 
 ### Spawn map
