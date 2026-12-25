@@ -1,5 +1,12 @@
 # Pokédex Ultra
 
+## Version 4.2: Fixes and polish
+
+- Team slots are easier to read, with lined-up buttons
+- Items show how to get them again
+- Tools redesigned with Pokémon and Poké Ball pictures
+- Catch chance shows how many throws to expect
+
 ## Version 4.1: New tools
 
 - Rarity filter and aura glow on the spawn map
