@@ -62,3 +62,21 @@ $('calc').onclick=async()=>{const out=$('cout');try{const{s}=await mon(slug('cmo
 const a=(3-2*hp)/3*s.capture_rate*$('ball').value*$('stat').value,p=a>=255?1:Math.pow(a/255,.75);
 out.textContent=`About ${Math.round(p*1000)/10}% per throw (estimate without level or badge effects).`}catch(e){out.textContent='Couldn’t load. Check the name and your connection.'}};
 })();
+
+(()=>{
+const bar=document.querySelector('header .v4bar'),fl=$('filters');
+bar.append($('teambtn'),$('cmpbtn'));
+fl.prepend($('game'),$('dex'));fl.append($('resetbtn'));
+document.head.insertAdjacentHTML('beforeend','<style>#filters label,#filters #resetbtn{grid-column:1/-1}#filters #resetbtn{height:34px;border-radius:12px}#slots p{margin:8px 0}#slots small{display:block}</style>');
+$('resetbtn').addEventListener('click',()=>{$('wonly').checked=false;document.body.classList.remove('wishonly')});
+
+const slots=$('slots');
+slots.querySelectorAll('p').forEach(p=>p.insertAdjacentHTML('beforeend','<small></small>'));
+const preview=()=>{const all=load('teams',{});slots.querySelectorAll('p').forEach(p=>{const t=all[p.querySelector('button').dataset.save];p.querySelector('small').textContent=t?.length?t.map(m=>cap(m.n)).join(', '):'Empty'})};
+slots.addEventListener('click',e=>{const n=e.target.dataset.save;if(n&&load('teams',{})[n]?.length&&!confirm(`Replace your saved ${n} team?`))e.stopPropagation()},true);
+slots.addEventListener('click',preview);preview();
+
+document.body.insertAdjacentHTML('beforeend','<datalist id="monnames"></datalist>');
+['foe','cmon'].forEach(i=>$(i).setAttribute('list','monnames'));
+$('toolsbtn').addEventListener('click',async()=>{const d=$('monnames');if(d.childElementCount)return;try{d.innerHTML=(await get('pokemon-species?limit=2000')).results.map(x=>`<option value="${x.name}">`).join('')}catch(e){}});
+})();

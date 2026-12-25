@@ -15,6 +15,10 @@
 - All Pokémon and stat sorting can work offline after first use
 - Saved Pokémon data refreshes in the background
 - New Android icon that crops better
+- Cleaner layout: team and compare on the main screen, game and area in Filters
+- Team slots show their Pokémon and ask before replacing
+- Name suggestions in Tools
+- Reset filters also clears Wishlist only
 
 ## Version 4.0: The big update
 
