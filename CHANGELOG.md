@@ -1,5 +1,17 @@
 # Pokédex Ultra
 
+## Version 4.0
+
+### New
+- Spawn map with filters for game, area, type, name and caught
+- Items section with its own cards and filters
+- New logo and app icons with a golden aura
+- App name is now Pokédex Ultra
+
+### Known limitations
+- The spawn map needs a one-time online load for each game
+- Item locations open on Bulbapedia
+
 ## Version 3.5
 
 ### New
