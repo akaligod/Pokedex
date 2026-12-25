@@ -1,21 +1,31 @@
 # Pokédex Ultra
 
-## Version 4.0
+## Version 4.0: The big update
 
-### New
-- Spawn map with filters for game, area, type, name and caught
-- Items section with its own cards and filters
-- New logo and app icons with a golden aura
-- App name is now Pokédex Ultra
-- Full spawn list built into the spawn map (data: Nuzroll, MIT)
-- Spawn list shows icons, type glow and a long press quick view with rates
-- Slimmer spawn map and item controls
-- Item tiles fixed, with long press quick view and double tap card
-- Item locations shown inside the card
-- Header aligned, with buttons that match the theme
+### Spawn map
+- Wild spawns for both games on one map, DLC included
+- Pokémon icons with glowing type colors
+- Long press for spawn rates, tap to open the card
+- Filter by game, area, type, name and caught
+- Zoom buttons and a full area-by-area spawn list
+
+### Items
+- A new home for Poké Balls, medicine, berries, TMs and more
+- Long press for quick info, double tap for the full card
+- Where to get each item, right inside its card
+- Search and filter by bag category, kind, TM game and move type
+- Fixed item tiles so names and icons fit
+
+### New look
+- New logo with a golden aura
+- Slimmer controls and a cleaner header
+- The app is now named Pokédex Ultra everywhere
+- New app icons for your home screen
+- Spawn map and Items buttons match the header
+- Glowing patch notes for version 4.0
 
 ### Known limitations
-- Spawn list covers wild areas in the source data and does not separate weather or time of day
+- Spawn data comes from Nuzroll (MIT) and combines weather and time where they match
 - Item locations need a connection the first time
 
 ## Version 3.5
