@@ -42,7 +42,6 @@
 - The app is now named Pokédex Ultra everywhere
 - New app icons for your home screen
 - Spawn map and Items buttons match the header
-- Glowing patch notes for version 4.0
 
 ### Known limitations
 - Spawn data comes from Nuzroll (MIT) and combines weather and time where they match
@@ -139,7 +138,6 @@
 - Spawn map on each Pokémon card for Sword and Violet, including DLC areas
 - Location details loaded from Bulbapedia, shown under the map
 - Pokémon icons mark listed areas on the map
-- Support for your own map background images
 
 ### Improved
 - Routes added to the Galar map
