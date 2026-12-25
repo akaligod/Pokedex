@@ -37,10 +37,8 @@ const key='gql/'+encodeURIComponent(o.body),c=await caches.open('dex-gql');
 try{const r=await f(u,o);if(r.ok)await c.put(key,r.clone());return r}catch(e){const hit=await c.match(key);if(hit)return hit;throw e}};
 
 document.head.insertAdjacentHTML('beforeend',`<style>
-#slots p{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:6px;margin:10px 0;padding:10px;border:1px solid #c9a35a;border-radius:14px;background:#0e0e10;color:#f1dca7}
-#slots p small{grid-column:1/-1;display:block;color:#eef4fb}#slots p{font-weight:800}#slots button{width:100%;height:34px;margin:0;border-radius:12px}#slots p>small{order:3;font-weight:400}
 #tools .card{background:#0e0e10;color:#f1dca7}#tools h2{color:#ffe9a3}#tools .box{background:#17171b;border:1px solid #c9a35a;color:#eef4fb;border-radius:14px;padding:10px}
-#tools .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}#tools .mc{width:104px;text-align:center;border:1px solid #c9a35a;border-radius:12px;padding:6px;font-size:.8rem}#tools .mc img{width:84px;height:84px;object-fit:contain}
+#tools .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}#tools .mc{width:104px;text-align:center;border:1px solid #c9a35a;border-radius:12px;padding:6px;font-size:.8rem}#tools .mc>img{width:84px;height:84px;object-fit:contain}#tools .mc .type{font-size:.68rem;margin:2px}#tools .mc .type img{width:14px;height:14px}
 #tools .pick label{border:1px solid #c9a35a55;border-radius:12px;padding:6px;text-align:center;width:88px;font-size:.75rem}#tools .pick input{position:absolute;opacity:0}#tools .pick label:has(:checked){border-color:#ffd45c;box-shadow:0 0 10px #ffcc44}#tools .pick img{display:block;margin:auto;width:40px;height:40px}
 #tools input[type=range]{width:100%}#tools progress{width:100%;accent-color:#ffd45c}</style>`);
 const picks=(name,list,pic)=>'<div class="row pick">'+list.map(([v,n,i],x)=>`<label><input type="radio" name="${name}" value="${v}"${x?'':' checked'}>${pic?`<img alt="" crossorigin="anonymous" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${i}.png">`:''}${n}</label>`).join('')+'</div>';
@@ -78,7 +76,7 @@ out.innerHTML=`<div class="row">${mc(n,p)}</div><h3>${Math.round(c*1000)/10}% pe
 const bar=document.querySelector('header .v4bar'),fl=$('filters');
 bar.append($('teambtn'),$('cmpbtn'));
 fl.prepend($('game'),$('dex'));fl.append($('resetbtn'));
-document.head.insertAdjacentHTML('beforeend','<style>#filters label,#filters #resetbtn{grid-column:1/-1}#filters #resetbtn{height:34px;border-radius:12px}#slots p{margin:8px 0}#slots small{display:block}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>#filters label,#filters #resetbtn{grid-column:1/-1}#filters #resetbtn{height:34px;border-radius:12px}</style>');
 $('resetbtn').addEventListener('click',()=>{$('wonly').checked=false;document.body.classList.remove('wishonly')});
 
 const slots=$('slots');
@@ -90,4 +88,17 @@ slots.addEventListener('click',preview);preview();
 document.body.insertAdjacentHTML('beforeend','<datalist id="monnames"></datalist>');
 ['foe','cmon'].forEach(i=>$(i).setAttribute('list','monnames'));
 $('toolsbtn').addEventListener('click',async()=>{const d=$('monnames');if(d.childElementCount)return;try{d.innerHTML=(await get('pokemon-species?limit=2000')).results.map(x=>`<option value="${x.name}">`).join('')}catch(e){}});
+})();
+
+(()=>{
+document.head.insertAdjacentHTML('beforeend',`<style>
+#team .card{padding:30px 28px 34px!important}#team h2{margin:6px 0}
+#slotbox{flex:none;margin:0 0 6px;border:1px solid #c9a35a;border-radius:12px;background:#0e0e10;color:#f1dca7}#slotbox summary{padding:6px 12px;font-weight:700;cursor:pointer}
+#slots p{display:grid;grid-template-columns:1fr auto auto;gap:2px 6px;align-items:center;margin:0;padding:5px 10px;border-top:1px solid #c9a35a44;font-size:.85rem;font-weight:700}
+#slots p small{grid-column:1/-1;font-weight:400;font-size:.72rem;color:#eef4fb}
+#slots button{height:28px!important;min-height:0!important;width:auto;margin:0;padding:0 12px;border-radius:14px;font-size:.75rem}
+#teambody .tgrid{gap:6px}#teambody .tgrid img{width:72px;height:72px;object-fit:contain}#teambody .tgrid>*{padding:6px}
+</style>`);
+const box=document.createElement('details');box.id='slotbox';box.innerHTML='<summary>Saved teams</summary>';
+$('slots').before(box);box.append($('slots'));
 })();
