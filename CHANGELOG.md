@@ -7,9 +7,11 @@
 - Items section with its own cards and filters
 - New logo and app icons with a golden aura
 - App name is now Pokédex Ultra
+- Full spawn list built into the spawn map (data: Nuzroll, MIT)
+- Header aligned, with buttons that match the theme
 
 ### Known limitations
-- The spawn map needs a one-time online load for each game
+- Spawn list covers wild areas in the source data and does not separate weather or time of day
 - Item locations open on Bulbapedia
 
 ## Version 3.5
