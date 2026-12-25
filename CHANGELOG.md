@@ -8,11 +8,15 @@
 - New logo and app icons with a golden aura
 - App name is now Pokédex Ultra
 - Full spawn list built into the spawn map (data: Nuzroll, MIT)
+- Spawn list shows icons, type glow and a long press quick view with rates
+- Slimmer spawn map and item controls
+- Item tiles fixed, with long press quick view and double tap card
+- Item locations shown inside the card
 - Header aligned, with buttons that match the theme
 
 ### Known limitations
 - Spawn list covers wild areas in the source data and does not separate weather or time of day
-- Item locations open on Bulbapedia
+- Item locations need a connection the first time
 
 ## Version 3.5
 
