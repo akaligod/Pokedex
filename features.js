@@ -124,6 +124,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 let all=null;
 const loadAll=async()=>all??=(await get('pokemon-species?limit=2000')).results.map(x=>({n:x.name,id:x.url.split('/').at(-2)}));
 const NO=['sword','violet'];
+const{M,SPAWNS}=window.SM;
 /* turns a text box into a box with a drop-down of pictures; pool() returns [{n,id}] */
 window.suggest=(input,pool,choose)=>{
  const wrap=document.createElement('div');wrap.className='sg';input.before(wrap);wrap.append(input);
@@ -144,37 +145,6 @@ suggest(M.q('.s'),inGame,()=>M.q('.s').dispatchEvent(new Event('input',{bubbles:
 suggest($('foe'),loadAll);suggest($('cmon'),loadAll);
 $('monnames')?.remove();
 const r=M.q('.r');r.querySelector('[value=pseudo]').textContent='Pseudo-legend.';
-})();
-
-
-/* 4.5: compare redesign */
-(()=>{
-document.head.insertAdjacentHTML('beforeend',`<style>
-#cmp .card{padding:14px}#cmp .slots{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start;margin:8px 0}
-#cmp .vs{align-self:center;font-weight:800;color:#ffd45c;text-shadow:0 0 8px #ffcc44}
-#cmp .fighter{border:2px solid var(--a,#c9a35a);border-radius:16px;padding:8px;text-align:center;background:linear-gradient(150deg,color-mix(in srgb,var(--a,#c9a35a) 30%,#0b0b0d),#0b0b0d 60%,color-mix(in srgb,var(--b,#c9a35a) 30%,#0b0b0d));box-shadow:0 0 12px color-mix(in srgb,var(--a,#c9a35a) 60%,transparent)}
-#cmp .fighter img{width:96px;height:96px;object-fit:contain}#cmp .fighter b{display:block;margin:2px 0 4px}#cmp .fighter .type{font-size:.68rem;margin:2px}#cmp .fighter .type img{width:14px;height:14px}
-#cmp .empty{min-height:150px;display:flex;align-items:center;justify-content:center;color:#c9a35a;border:2px dashed #c9a35a88;border-radius:16px}
-#cmp .bars td{padding:3px 4px}#cmp .bar{height:8px;border-radius:4px;background:#2a2a2e;overflow:hidden}#cmp .bar i{display:block;height:100%;background:linear-gradient(90deg,#c9a35a,#ffe08a)}
-#cmp .total{margin-top:6px;text-align:center;font-weight:800;color:#ffe9a3}
-</style>`);
-const card=$('cmp').querySelector('.card'),old=card.querySelector('.tgrid'),plist=$('plist');
-plist.hidden=true;old.hidden=true;
-card.insertAdjacentHTML('beforeend','<div class="slots"><div class="sg0"><input id="cmpa" placeholder="First Pokémon" aria-label="First Pokémon"><div id="fa" class="empty">Pick a Pokémon</div></div><div class="vs">VS</div><div class="sg0"><input id="cmpb" placeholder="Second Pokémon" aria-label="Second Pokémon"><div id="fb" class="empty">Pick a Pokémon</div></div></div>');
-const out=$('cmpout');card.append(out);
-const tintOf=ty=>`--a:${TC[ty[0]]||'#c9a35a'};--b:${TC[ty.at(-1)]||'#c9a35a'}`;
-const STATS=['hp','attack','defense','special-attack','special-defense','speed'],data=[null,null];
-const resolve=async n=>{const s=await get('pokemon-species/'+n);return get('pokemon/'+s.varieties.find(v=>v.is_default).pokemon.name)};
-const draw=i=>{const p=data[i],box=$(i?'fb':'fa');if(!p){box.className='empty';box.removeAttribute('style');box.textContent='Pick a Pokémon';return}
- const ty=p.types.map(t=>t.type.name);box.className='fighter';box.setAttribute('style',tintOf(ty));
- box.innerHTML=`<img alt="" crossorigin="anonymous" src="${art(p)}"><b>${cap(p.name)}</b>${ty.map(t=>chip(t)).join('')}`};
-const versus=()=>{if(!data[0]||!data[1]){out.innerHTML='';return}
- const v=(p,k)=>p.stats.find(x=>x.stat.name===k).base_stat,tot=p=>STATS.reduce((a,k)=>a+v(p,k),0);
- out.innerHTML=`<div class="box"><table class="bars">${STATS.map(k=>`<tr>${[0,1].map(i=>`<td class="${v(data[i],k)>v(data[1-i],k)?'win':''}">${v(data[i],k)}<div class="bar"><i style="width:${Math.min(100,v(data[i],k)/2)}%"></i></div></td>`).join(`<th>${nice(k)}</th>`)}</tr>`).join('')}</table><p class="total">Total: ${tot(data[0])} vs ${tot(data[1])}</p></div>
- <h3>Weak to</h3><div class="slots">${data.map(p=>`<div>${Object.keys(CH).filter(a=>mult(a,p.types.map(t=>t.type.name))>1).map(a=>chip(a)).join('')||'Nothing'}</div>`).join('<span></span>')}</div>`};
-[['cmpa',0],['cmpb',1]].forEach(([id,i])=>{
- const pick=async n=>{try{data[i]=await resolve(n)}catch(e){data[i]=null}draw(i);versus()};
- suggest($(id),async()=>{const l=await get('pokemon-species?limit=2000');return l.results.map(x=>({n:x.name,id:x.url.split('/').at(-2)}))},pick)});
 })();
 
 
@@ -210,7 +180,7 @@ const GUIDE={
   spots:[['Motostoke','Lower Poké Mart.'],['Hulbury','One-time item.'],['Snowslide Slope','Watt Trader in the Crown Tundra, 50 Watts.']]}
 };
 const STEPS=[['Isle of Armor','Complete the three trials: Slowpoke, Max Mushrooms and a Dynamax battle.']];
-const done=load('guide',{});
+const done=load('guide',{}),{IMG}=window.SM;
 document.head.insertAdjacentHTML('beforeend',`<style>
 #guide .card{background:#0e0e10;color:#f1dca7}#guide h2,#guide h3{color:#ffe9a3}
 #guide .tabs{display:flex;gap:6px;margin:8px 0}#guide .tabs button{flex:1;height:34px;border-radius:12px}#guide .tabs .on{box-shadow:0 0 10px #ffcc44}
@@ -237,3 +207,11 @@ body.addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;
 const btn=document.createElement('button');btn.type='button';btn.id='guidebtn';btn.textContent='Guide';btn.onclick=()=>{tab='items';pick='';$('guide').querySelectorAll('.tabs button').forEach((x,n)=>x.classList.toggle('on',!n));draw();$('guide').showModal()};
 $('more').prepend(btn);
 })();
+
+(()=>{document.head.insertAdjacentHTML('beforeend',`<style>
+#cmp .pick.on{box-shadow:0 0 14px #ffcc44;border-color:#ffd45c!important}
+#cmp #plist>div{max-height:34vh;overflow-y:auto;margin-top:6px}
+#cmp .bar{height:7px;border-radius:4px;background:#2a2a2e;overflow:hidden}#cmp .bar i{display:block;height:100%;background:#ffd45c}
+#cmp .total{text-align:center;font-weight:800;color:#ffe9a3}
+</style>`);})();
+document.head.insertAdjacentHTML('beforeend','<style>header .v4bar #menubtn{order:-1!important}</style>');

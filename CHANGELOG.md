@@ -3,10 +3,10 @@
 ## Version 4.5: The big update
 
 - New Guide with item cards and a map showing where to look, starting with Sword and its DLCs
-- Suggestions with pictures when you type a Pokémon name in the Spawn map, Counter finder, Catch chance and Compare
-- Compare redesigned with big pictures, stat bars and a total
+- Suggestions with pictures when you type a Pokémon name in the Spawn map, Counter finder and Catch chance
+- Compare is one card with the Pokémon list already open, plus stat bars and totals
 - Cleaner top bar: Menu, Tools, Compare and My team up front, everything else under More
-- The Spawn map now fills its frame, and long names no longer get cut off
+- The Spawn map sits better in its frame and the rarity filter reads clearly
 - Type badges in My team are back to a normal size
 
 ## Version 4.2: Fixes and polish
