@@ -19,7 +19,7 @@ $('slots').onclick=e=>{const b=e.target.closest('button');if(!b)return;const all
 if(save){all[save]=team;keep('teams',all);b.textContent='Saved ✓';setTimeout(()=>b.textContent='Save',1200)}
 else if(all[from]){team.splice(0,team.length,...all[from]);keep('team',team);showTeam()}};
 
-const KEYS=['caught','shiny','team','teams','wish'];
+const KEYS=['caught','shiny','team','teams','wish','walk'];
 add($('notesbtn'),'afterend','<button type="button" id="exp">Back up</button><button type="button" id="imp">Restore</button>');
 $('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.fromEntries(KEYS.map(k=>[k,load(k,null)])))],{type:'application/json'}));a.download='pokedex-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('imp').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const d=JSON.parse(await i.files[0].text());
@@ -171,40 +171,49 @@ more.addEventListener('click',e=>{if(e.target.closest('button')){more.hidden=tru
 (()=>{ $('menu').prepend($('game'),$('dex')); })();
 
 
-/* 4.5: Guide (Sword and its DLCs, first batch) */
+/* 4.5: Guide (Sword and its DLCs) */
 (()=>{
-const GUIDE={
- 'max-mushrooms':{name:'Max Mushrooms',icon:'max-mushrooms',text:'Needed to make Max Soup in the Isle of Armor. Three come from the story. After that they are scarce and may not come back, even after Max Raid Battles.',
-  spots:[['Brawlers\' Cave','Look around the cave for a large glowing mushroom.'],['Warm-Up Tunnel','Check the corners of the tunnel.'],['Courageous Cavern','Explore every nook of the cavern.'],['Forest of Focus','Search the forest, close to the big open area with a rock in the middle.']]},
- 'net-ball':{name:'Net Ball',icon:'net-ball',text:'Works better on Water- and Bug-type Pokémon. Sold in the lower Motostoke Poké Mart, and at Wild Area Watt Traders for 50 Watts. Hulbury has a one-time pickup.',
-  spots:[['Motostoke','Lower Poké Mart.'],['Hulbury','One-time item.'],['Snowslide Slope','Watt Trader in the Crown Tundra, 50 Watts.']]}
-};
-const STEPS=[['Isle of Armor','Complete the three trials: Slowpoke, Max Mushrooms and a Dynamax battle.']];
-const done=load('guide',{}),{IMG}=window.SM;
+const{IMG}=window.SM;
+const POCKETS=[['pokeballs','Poké Balls'],['medicine','Medicine'],['berries','Berries'],['battle','Battle items'],['misc','Other items']];
+const WALK={'Galar':[
+'Meet Hop in Postwick, visit Wedgehurst and pick Grookey, Scorbunny or Sobble.','Get through the Slumbering Weald, then receive your Pokédex.','Cross the Wild Area to Motostoke and join the Gym Challenge.',
+'Turffield: beat Milo (Grass). Weak to Fire, Flying, Ice, Poison and Bug.','Hulbury: beat Nessa (Water). Weak to Grass and Electric.','Motostoke: beat Kabu (Fire). Weak to Water, Ground and Rock.',
+'Stow-on-Side: beat Bea (Fighting). Weak to Flying, Psychic and Fairy.','Ballonlea: beat Opal (Fairy). Weak to Poison and Steel.','Circhester: beat Gordie (Rock). Weak to Water, Grass, Fighting, Ground and Steel.',
+'Spikemuth: beat Piers (Dark). Weak to Fighting, Bug and Fairy.','Hammerlocke: beat Raihan (Dragon). Bring Ice, Dragon or Fairy moves.','Win the Champion Cup, face Eternatus and beat Champion Leon.','After the story, follow the Sword and Shield hero storyline.'],
+'Isle of Armor':['Arrive with the Armor Pass and join the Master Dojo.','Trial 1: catch the three Galarian Slowpoke.','Trial 2: collect three Max Mushrooms.','Trial 3: win the Dynamax battle.','Raise Kubfu and take on the Tower of Darkness or the Tower of Waters.'],
+'Crown Tundra':['Arrive with the Crown Pass and meet Peony and Peonia.','Explore Freezington and investigate Calyrex.','Track down the Regi giants.','Chase the Galarian Articuno, Zapdos and Moltres.','Take on Dynamax Adventures in the Max Lair.']};
+const done=load('walk',{});
 document.head.insertAdjacentHTML('beforeend',`<style>
 #guide .card{background:#0e0e10;color:#f1dca7}#guide h2,#guide h3{color:#ffe9a3}
-#guide .tabs{display:flex;gap:6px;margin:8px 0}#guide .tabs button{flex:1;height:34px;border-radius:12px}#guide .tabs .on{box-shadow:0 0 10px #ffcc44}
-#guide .cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}#guide .gc{display:flex;align-items:center;gap:8px;height:auto;min-height:56px;white-space:normal;text-align:left;border-radius:14px}
-#guide .gc img{width:40px;height:40px;image-rendering:pixelated;flex:none}
-#guide .gmap{border:1px solid #d8ae45;border-radius:12px;overflow:auto;max-height:50vh;background:#0c0c0e;margin:8px 0}#guide svg{display:block;width:100%;height:auto}
-#guide .step{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #c9a35a33}#guide .step input{width:22px;height:22px;flex:none}
+#guide .row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#guide .row button{flex:1 1 90px;height:34px;border-radius:12px;margin:0}#guide .on{box-shadow:0 0 10px #ffcc44}
+#guide .cards{display:grid;grid-template-columns:1fr 1fr;gap:6px}#guide .gc{display:flex;align-items:center;gap:6px;height:auto;min-height:48px;margin:0;padding:4px 8px;white-space:normal;text-align:left;border-radius:12px;font-size:.8rem}
+#guide .gc img{width:32px;height:32px;flex:none}#guide input[type=search]{width:100%;box-sizing:border-box}
+#guide .gmap{border:1px solid #d8ae45;border-radius:12px;overflow:auto;max-height:50vh;margin:8px 0}#guide svg{display:block;width:100%;height:auto}
+#guide label.step{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #c9a35a33}
+#guide .step input[type=checkbox]{flex:0 0 22px!important;width:22px!important;min-width:0!important;max-width:22px!important;height:22px!important;min-height:0!important;margin:2px 0 0!important;padding:0!important;border:0;box-shadow:none;background:none}#guide .step span{flex:1;min-width:0}
 #guide .note{margin:6px 0;padding:8px;border:1px solid #c9a35a55;border-radius:12px}
+#tools .box{overflow:visible!important}
 </style>`);
-document.body.insertAdjacentHTML('beforeend','<dialog id="guide" aria-label="Guide"><div class="card"><form method="dialog"><button>Close</button></form><h2>Guide</h2><p><small>Sword and its DLCs. Icons sit on the area, and the note tells you where to look.</small></p><div class="tabs"><button type="button" data-t="items" class="on">Items</button><button type="button" data-t="walk">Walkthrough</button></div><div id="gbody"></div></div></dialog>');
-const icon=n=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${n}.png`;
-const body=$('gbody');let tab='items',pick='';
-const find=area=>Object.entries(IMG).find(([k,v])=>v[5]&&v[5][area]);
-const mapFor=(k)=>{const g=GUIDE[k],pins=g.spots.map(s=>({s,at:find(s[0])})).filter(x=>x.at);if(!pins.length)return '<p>No map position for these places yet.</p>';
- const name=pins[0].at[0],[file,w,h,iw,ih,at]=IMG[name],u=w/100;
- return `<p><b>${name}</b></p><div class="gmap"><svg viewBox="0 0 ${w} ${h}"><image href="maps/${file}" width="${iw}" height="${ih}"/>${pins.filter(x=>x.at[0]===name).map(x=>{const[X,Y]=at[x.s[0]];return `<g><circle cx="${X}" cy="${Y}" r="${4.2*u}" fill="#0b0b0d" stroke="#ffd45c" stroke-width="${u/2}"/><image crossorigin="anonymous" href="${icon(g.icon)}" x="${X-3.2*u}" y="${Y-3.2*u}" width="${6.4*u}" height="${6.4*u}"/><title>${x.s[0]}</title></g>`}).join('')}</svg></div>`};
-const draw=()=>{
- if(tab==='walk'){body.innerHTML=STEPS.map((s,i)=>`<label class="step"><input type="checkbox" data-i="${i}"${done[i]?' checked':''}><span><b>${s[0]}</b><br>${s[1]}</span></label>`).join('');return}
- if(!pick){body.innerHTML='<div class="cards">'+Object.entries(GUIDE).map(([k,g])=>`<button type="button" class="gc" data-k="${k}"><img alt="" crossorigin="anonymous" src="${icon(g.icon)}"><span>${g.name}</span></button>`).join('')+'</div>';return}
- const g=GUIDE[pick];body.innerHTML=`<button type="button" data-back="1">← All items</button><h3>${g.name}</h3><p>${g.text}</p>${mapFor(pick)}${g.spots.map(s=>`<div class="note"><b>${s[0]}</b><br>${s[1]}</div>`).join('')}`};
-$('guide').querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;pick='';$('guide').querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));draw()};
-body.addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(c){pick=c.dataset.k;draw();return}if(e.target.closest('[data-back]')){pick='';draw()}});
-body.addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;e.target.checked?done[i]=1:delete done[i];keep('guide',done)});
-const btn=document.createElement('button');btn.type='button';btn.id='guidebtn';btn.textContent='Guide';btn.onclick=()=>{tab='items';pick='';$('guide').querySelectorAll('.tabs button').forEach((x,n)=>x.classList.toggle('on',!n));draw();$('guide').showModal()};
+document.body.insertAdjacentHTML('beforeend','<dialog id="guide" aria-label="Guide"><div class="card"><form method="dialog"><button>Close</button></form><h2>Guide</h2><p><small>Sword and its DLCs. Item icons sit on the area, not the exact spot.</small></p><div class="row" id="gtabs"><button type="button" data-t="items" class="on">Items</button><button type="button" data-t="walk">Walkthrough</button></div><div id="gbody"></div></div></dialog>');
+const body=$('gbody'),pic=n=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${n}.png`;
+let tab='items',pocket='pokeballs',ask=0;
+const items=async()=>{const t=++ask;body.innerHTML=`<div class="row">${POCKETS.map(([k,n])=>`<button type="button" data-p="${k}" class="${k===pocket?'on':''}">${n}</button>`).join('')}</div><input type="search" id="gfind" placeholder="Find an item" aria-label="Find an item"><div class="cards">Loading…</div>`;
+ try{const p=await get('item-pocket/'+pocket),cats=await Promise.all(p.categories.map(c=>get(c.url)));if(t!==ask)return;
+ body.querySelector('.cards').innerHTML=cats.flatMap(c=>c.items).map(i=>`<button type="button" class="gc" data-k="${i.name}"><img alt="" loading="lazy" crossorigin="anonymous" src="${pic(i.name)}" onerror="this.style.visibility='hidden'"><span>${cap(i.name)}</span></button>`).join('')}catch(e){if(t===ask)body.querySelector('.cards').textContent='Connect to the internet to load the items.'}};
+const maps=(lines,slug)=>Object.entries(IMG).map(([region,[file,w,h,iw,ih,at]])=>{const hits=Object.keys(at).filter(a=>lines.some(l=>new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\w]| \\d)').test(l)));if(!hits.length)return'';const u=w/100;
+ return `<p><b>${region}</b>: ${hits.join(', ')}</p><div class="gmap"><svg viewBox="0 0 ${w} ${h}"><image href="maps/${file}" width="${iw}" height="${ih}"/>${hits.map(a=>{const[x,y]=at[a];return `<g><circle cx="${x}" cy="${y}" r="${4*u}" fill="#0b0b0d" stroke="#ffd45c" stroke-width="${u/2}"/><image href="${pic(slug)}" x="${x-3*u}" y="${y-3*u}" width="${6*u}" height="${6*u}"/><title>${a}</title></g>`}).join('')}</svg></div>`}).join('');
+const item=async slug=>{const t=++ask;body.innerHTML='<button type="button" data-back="1">← All items</button><h3></h3><div id="gitem">Loading…</div>';body.querySelector('h3').textContent=cap(slug);
+ try{const d=await get('item/'+slug),name=d.names.find(n=>n.language.name==='en')?.name||cap(slug),effect=d.effect_entries.find(e=>e.language.name==='en')?.short_effect||'';
+ const lines=(await window.acquire(name)).filter(l=>/^(Sword|SwSh)/.test(l));if(t!==ask)return;body.querySelector('h3').textContent=name;
+ $('gitem').innerHTML=`<p>${effect}</p>`+(lines.length?maps(lines,slug)+lines.map(l=>`<div class="note"></div>`).join(''):'<p>Bulbapedia lists no Sword location for this item.</p>');
+ $('gitem').querySelectorAll('.note').forEach((n,i)=>n.textContent=lines[i])}catch(e){if(t===ask)$('gitem').textContent='Couldn’t load. Check your connection.'}};
+const walk=()=>{ask++;body.innerHTML=Object.entries(WALK).map(([r,steps])=>`<h3>${r}</h3>`+steps.map((s,i)=>`<label class="step"><input type="checkbox" data-i="${r}${i}"${done[r+i]?' checked':''}><span>${s}</span></label>`).join('')).join('')};
+const open=()=>{$('gtabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));tab==='walk'?walk():items()};
+$('gtabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;open()}};
+body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){pocket=b.dataset.p;items()}else if(b.dataset.k)item(b.dataset.k);else if(b.dataset.back)items()});
+body.addEventListener('input',e=>{if(e.target.id!=='gfind')return;const q=e.target.value.toLowerCase();body.querySelectorAll('.gc').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'':'none')});
+body.addEventListener('change',e=>{const i=e.target.dataset.i;if(!i)return;e.target.checked?done[i]=1:delete done[i];keep('walk',done)});
+const btn=document.createElement('button');btn.type='button';btn.id='guidebtn';btn.textContent='Guide';btn.onclick=()=>{tab='items';open();$('guide').showModal()};
 $('more').prepend(btn);
 })();
 

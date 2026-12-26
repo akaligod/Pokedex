@@ -2,7 +2,7 @@
 
 ## Version 4.5: The big update
 
-- New Guide with item cards and a map showing where to look, starting with Sword and its DLCs
+- New Guide for Sword and its DLCs: browse items, see where to find them on the map, and tick off a walkthrough
 - Suggestions with pictures when you type a Pokémon name in the Spawn map, Counter finder and Catch chance
 - Compare is one card with the Pokémon list already open, plus stat bars and totals
 - Cleaner top bar: Menu, Tools, Compare and My team up front, everything else under More
