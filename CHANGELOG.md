@@ -1,5 +1,14 @@
 # Pokédex Ultra
 
+## Version 4.5: The big update
+
+- New Guide with item cards and a map showing where to look, starting with Sword and its DLCs
+- Suggestions with pictures when you type a Pokémon name in the Spawn map, Counter finder, Catch chance and Compare
+- Compare redesigned with big pictures, stat bars and a total
+- Cleaner top bar: Menu, Tools, Compare and My team up front, everything else under More
+- The Spawn map now fills its frame, and long names no longer get cut off
+- Type badges in My team are back to a normal size
+
 ## Version 4.2: Fixes and polish
 
 - Team slots are easier to read, with lined-up buttons
@@ -25,7 +34,6 @@
 - Cleaner layout: team and compare on the main screen, game and area in Filters
 - Team slots show their Pokémon and ask before replacing
 - Name suggestions in Tools
-- Reset filters also clears Wishlist only
 
 ## Version 4.0: The big update
 

@@ -75,7 +75,7 @@ out.innerHTML=`<div class="row">${mc(n,p)}</div><h3>${Math.round(c*1000)/10}% pe
 (()=>{
 const bar=document.querySelector('header .v4bar'),fl=$('filters');
 bar.append($('teambtn'),$('cmpbtn'));
-fl.prepend($('game'),$('dex'));fl.append($('resetbtn'));
+fl.append($('resetbtn'));
 document.head.insertAdjacentHTML('beforeend','<style>#filters label,#filters #resetbtn{grid-column:1/-1}#filters #resetbtn{height:34px;border-radius:12px}</style>');
 $('resetbtn').addEventListener('click',()=>{$('wonly').checked=false;document.body.classList.remove('wishonly')});
 
@@ -101,4 +101,139 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 </style>`);
 const box=document.createElement('details');box.id='slotbox';box.innerHTML='<summary>Saved teams</summary>';
 $('slots').before(box);box.append($('slots'));
+})();
+
+
+/* 4.5: suggestions, layout fixes, compare */
+(()=>{
+const sprite=id=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+document.head.insertAdjacentHTML('beforeend',`<style>
+.sg{position:relative;flex:1 1 160px;min-width:0}.sg input{width:100%;box-sizing:border-box}
+.sglist{position:absolute;z-index:30;left:0;right:0;top:100%;max-height:260px;overflow-y:auto;margin-top:4px;padding:4px;background:#0e0e10;border:1px solid #d8ae45;border-radius:14px;box-shadow:0 0 14px #ffcc4455}
+.sglist[hidden]{display:none}
+.sglist button{display:flex;align-items:center;gap:10px;width:100%;height:auto!important;min-height:44px;margin:2px 0;padding:2px 10px;border-radius:12px;text-align:left;color:#fbeeb8;white-space:normal}
+.sglist img{width:40px;height:40px;flex:none;image-rendering:pixelated}
+.v4 .f .sg{flex:1 1 140px}
+.v4 select,.v4 .f>*{text-overflow:ellipsis}.v4 .f select{min-width:0}
+.v4 .view{display:flex;align-items:flex-start;justify-content:center;background:#0c0c0e;overflow:auto}
+.v4 .view svg{margin:auto}
+#teambody .tgrid img{width:auto;height:auto}#teambody .tgrid>div>img:first-child,#teambody .tgrid .art img{width:72px;height:72px;object-fit:contain}
+#teambody .tgrid .type img,#teambody .tgrid .ti{width:16px;height:16px}
+#teambody .tgrid .type{font-size:.72rem;max-width:100%}
+</style>`);
+let all=null;
+const loadAll=async()=>all??=(await get('pokemon-species?limit=2000')).results.map(x=>({n:x.name,id:x.url.split('/').at(-2)}));
+const NO=['sword','violet'];
+/* turns a text box into a box with a drop-down of pictures; pool() returns [{n,id}] */
+window.suggest=(input,pool,choose)=>{
+ const wrap=document.createElement('div');wrap.className='sg';input.before(wrap);wrap.append(input);
+ const box=document.createElement('div');box.className='sglist';box.hidden=true;wrap.append(box);
+ input.removeAttribute('list');input.autocomplete='off';
+ const show=async()=>{const q=input.value.toLowerCase().trim().replace(/ /g,'-');
+  if(q.length<2){box.hidden=true;return}
+  let list;try{list=await pool()}catch(e){box.hidden=true;return}
+  const hits=list.filter(x=>x.n.includes(q)).sort((a,b)=>(b.n.startsWith(q))-(a.n.startsWith(q))||a.n.localeCompare(b.n)).slice(0,8);
+  box.innerHTML=hits.map(x=>`<button type="button" data-n="${x.n}"><img alt="" loading="lazy" crossorigin="anonymous" src="${sprite(x.id)}"><span>${cap(x.n)}</span></button>`).join('');
+  box.hidden=!hits.length};
+ input.addEventListener('input',show);
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;input.value=cap(b.dataset.n);box.hidden=true;choose&&choose(b.dataset.n)});
+ document.addEventListener('click',e=>{if(!wrap.contains(e.target))box.hidden=true});
+ return wrap};
+const inGame=async()=>{const g=M.q('.g').value,names=new Set(Object.values(SPAWNS[g]).flat()),list=await loadAll();return list.filter(x=>names.has(x.n))};
+suggest(M.q('.s'),inGame,()=>M.q('.s').dispatchEvent(new Event('input',{bubbles:true})));
+suggest($('foe'),loadAll);suggest($('cmon'),loadAll);
+$('monnames')?.remove();
+const r=M.q('.r');r.querySelector('[value=pseudo]').textContent='Pseudo-legend.';
+})();
+
+
+/* 4.5: compare redesign */
+(()=>{
+document.head.insertAdjacentHTML('beforeend',`<style>
+#cmp .card{padding:14px}#cmp .slots{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start;margin:8px 0}
+#cmp .vs{align-self:center;font-weight:800;color:#ffd45c;text-shadow:0 0 8px #ffcc44}
+#cmp .fighter{border:2px solid var(--a,#c9a35a);border-radius:16px;padding:8px;text-align:center;background:linear-gradient(150deg,color-mix(in srgb,var(--a,#c9a35a) 30%,#0b0b0d),#0b0b0d 60%,color-mix(in srgb,var(--b,#c9a35a) 30%,#0b0b0d));box-shadow:0 0 12px color-mix(in srgb,var(--a,#c9a35a) 60%,transparent)}
+#cmp .fighter img{width:96px;height:96px;object-fit:contain}#cmp .fighter b{display:block;margin:2px 0 4px}#cmp .fighter .type{font-size:.68rem;margin:2px}#cmp .fighter .type img{width:14px;height:14px}
+#cmp .empty{min-height:150px;display:flex;align-items:center;justify-content:center;color:#c9a35a;border:2px dashed #c9a35a88;border-radius:16px}
+#cmp .bars td{padding:3px 4px}#cmp .bar{height:8px;border-radius:4px;background:#2a2a2e;overflow:hidden}#cmp .bar i{display:block;height:100%;background:linear-gradient(90deg,#c9a35a,#ffe08a)}
+#cmp .total{margin-top:6px;text-align:center;font-weight:800;color:#ffe9a3}
+</style>`);
+const card=$('cmp').querySelector('.card'),old=card.querySelector('.tgrid'),plist=$('plist');
+plist.hidden=true;old.hidden=true;
+card.insertAdjacentHTML('beforeend','<div class="slots"><div class="sg0"><input id="cmpa" placeholder="First Pokémon" aria-label="First Pokémon"><div id="fa" class="empty">Pick a Pokémon</div></div><div class="vs">VS</div><div class="sg0"><input id="cmpb" placeholder="Second Pokémon" aria-label="Second Pokémon"><div id="fb" class="empty">Pick a Pokémon</div></div></div>');
+const out=$('cmpout');card.append(out);
+const tintOf=ty=>`--a:${TC[ty[0]]||'#c9a35a'};--b:${TC[ty.at(-1)]||'#c9a35a'}`;
+const STATS=['hp','attack','defense','special-attack','special-defense','speed'],data=[null,null];
+const resolve=async n=>{const s=await get('pokemon-species/'+n);return get('pokemon/'+s.varieties.find(v=>v.is_default).pokemon.name)};
+const draw=i=>{const p=data[i],box=$(i?'fb':'fa');if(!p){box.className='empty';box.removeAttribute('style');box.textContent='Pick a Pokémon';return}
+ const ty=p.types.map(t=>t.type.name);box.className='fighter';box.setAttribute('style',tintOf(ty));
+ box.innerHTML=`<img alt="" crossorigin="anonymous" src="${art(p)}"><b>${cap(p.name)}</b>${ty.map(t=>chip(t)).join('')}`};
+const versus=()=>{if(!data[0]||!data[1]){out.innerHTML='';return}
+ const v=(p,k)=>p.stats.find(x=>x.stat.name===k).base_stat,tot=p=>STATS.reduce((a,k)=>a+v(p,k),0);
+ out.innerHTML=`<div class="box"><table class="bars">${STATS.map(k=>`<tr>${[0,1].map(i=>`<td class="${v(data[i],k)>v(data[1-i],k)?'win':''}">${v(data[i],k)}<div class="bar"><i style="width:${Math.min(100,v(data[i],k)/2)}%"></i></div></td>`).join(`<th>${nice(k)}</th>`)}</tr>`).join('')}</table><p class="total">Total: ${tot(data[0])} vs ${tot(data[1])}</p></div>
+ <h3>Weak to</h3><div class="slots">${data.map(p=>`<div>${Object.keys(CH).filter(a=>mult(a,p.types.map(t=>t.type.name))>1).map(a=>chip(a)).join('')||'Nothing'}</div>`).join('<span></span>')}</div>`};
+[['cmpa',0],['cmpb',1]].forEach(([id,i])=>{
+ const pick=async n=>{try{data[i]=await resolve(n)}catch(e){data[i]=null}draw(i);versus()};
+ suggest($(id),async()=>{const l=await get('pokemon-species?limit=2000');return l.results.map(x=>({n:x.name,id:x.url.split('/').at(-2)}))},pick)});
+})();
+
+
+/* 4.5: header layout */
+(()=>{
+const bar=document.querySelector('header .v4bar'),menu=$('menu'),spawn=bar.children[0],items=bar.children[1];
+document.head.insertAdjacentHTML('beforeend',`<style>
+header .v4bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+header .v4bar button{height:34px;padding:0 4px;font-size:.78rem;gap:4px;min-width:0}
+header .v4bar svg{width:15px;height:15px;flex:none}
+#more{margin-top:8px;padding:8px;border:1px solid #c9a35a;border-radius:16px;background:#121216;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#more[hidden]{display:none}#more>*{height:34px;border-radius:12px}
+</style>`);
+const more=document.createElement('div');more.id='more';more.hidden=true;
+[spawn,items,$('notesbtn'),$('exp'),$('imp')].forEach(b=>more.append(b));
+bar.append($('menubtn'),$('toolsbtn'),$('cmpbtn'),$('teambtn'));
+const moreBtn=document.createElement('button');moreBtn.type='button';moreBtn.id='morebtn';moreBtn.textContent='More ▾';moreBtn.setAttribute('aria-expanded','false');
+bar.append(moreBtn);bar.style.gridTemplateColumns='repeat(4,1fr)';moreBtn.style.gridColumn='1/-1';
+bar.after(more);
+moreBtn.onclick=()=>{more.hidden=!more.hidden;moreBtn.setAttribute('aria-expanded',!more.hidden);moreBtn.textContent=more.hidden?'More ▾':'Less ▴'};
+more.addEventListener('click',e=>{if(e.target.closest('button')){more.hidden=true;moreBtn.textContent='More ▾';moreBtn.setAttribute('aria-expanded','false')}});
+})();
+
+(()=>{ $('menu').prepend($('game'),$('dex')); })();
+
+
+/* 4.5: Guide (Sword and its DLCs, first batch) */
+(()=>{
+const GUIDE={
+ 'max-mushrooms':{name:'Max Mushrooms',icon:'max-mushrooms',text:'Needed to make Max Soup in the Isle of Armor. Three come from the story. After that they are scarce and may not come back, even after Max Raid Battles.',
+  spots:[['Brawlers\' Cave','Look around the cave for a large glowing mushroom.'],['Warm-Up Tunnel','Check the corners of the tunnel.'],['Courageous Cavern','Explore every nook of the cavern.'],['Forest of Focus','Search the forest, close to the big open area with a rock in the middle.']]},
+ 'net-ball':{name:'Net Ball',icon:'net-ball',text:'Works better on Water- and Bug-type Pokémon. Sold in the lower Motostoke Poké Mart, and at Wild Area Watt Traders for 50 Watts. Hulbury has a one-time pickup.',
+  spots:[['Motostoke','Lower Poké Mart.'],['Hulbury','One-time item.'],['Snowslide Slope','Watt Trader in the Crown Tundra, 50 Watts.']]}
+};
+const STEPS=[['Isle of Armor','Complete the three trials: Slowpoke, Max Mushrooms and a Dynamax battle.']];
+const done=load('guide',{});
+document.head.insertAdjacentHTML('beforeend',`<style>
+#guide .card{background:#0e0e10;color:#f1dca7}#guide h2,#guide h3{color:#ffe9a3}
+#guide .tabs{display:flex;gap:6px;margin:8px 0}#guide .tabs button{flex:1;height:34px;border-radius:12px}#guide .tabs .on{box-shadow:0 0 10px #ffcc44}
+#guide .cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}#guide .gc{display:flex;align-items:center;gap:8px;height:auto;min-height:56px;white-space:normal;text-align:left;border-radius:14px}
+#guide .gc img{width:40px;height:40px;image-rendering:pixelated;flex:none}
+#guide .gmap{border:1px solid #d8ae45;border-radius:12px;overflow:auto;max-height:50vh;background:#0c0c0e;margin:8px 0}#guide svg{display:block;width:100%;height:auto}
+#guide .step{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #c9a35a33}#guide .step input{width:22px;height:22px;flex:none}
+#guide .note{margin:6px 0;padding:8px;border:1px solid #c9a35a55;border-radius:12px}
+</style>`);
+document.body.insertAdjacentHTML('beforeend','<dialog id="guide" aria-label="Guide"><div class="card"><form method="dialog"><button>Close</button></form><h2>Guide</h2><p><small>Sword and its DLCs. Icons sit on the area, and the note tells you where to look.</small></p><div class="tabs"><button type="button" data-t="items" class="on">Items</button><button type="button" data-t="walk">Walkthrough</button></div><div id="gbody"></div></div></dialog>');
+const icon=n=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${n}.png`;
+const body=$('gbody');let tab='items',pick='';
+const find=area=>Object.entries(IMG).find(([k,v])=>v[5]&&v[5][area]);
+const mapFor=(k)=>{const g=GUIDE[k],pins=g.spots.map(s=>({s,at:find(s[0])})).filter(x=>x.at);if(!pins.length)return '<p>No map position for these places yet.</p>';
+ const name=pins[0].at[0],[file,w,h,iw,ih,at]=IMG[name],u=w/100;
+ return `<p><b>${name}</b></p><div class="gmap"><svg viewBox="0 0 ${w} ${h}"><image href="maps/${file}" width="${iw}" height="${ih}"/>${pins.filter(x=>x.at[0]===name).map(x=>{const[X,Y]=at[x.s[0]];return `<g><circle cx="${X}" cy="${Y}" r="${4.2*u}" fill="#0b0b0d" stroke="#ffd45c" stroke-width="${u/2}"/><image crossorigin="anonymous" href="${icon(g.icon)}" x="${X-3.2*u}" y="${Y-3.2*u}" width="${6.4*u}" height="${6.4*u}"/><title>${x.s[0]}</title></g>`}).join('')}</svg></div>`};
+const draw=()=>{
+ if(tab==='walk'){body.innerHTML=STEPS.map((s,i)=>`<label class="step"><input type="checkbox" data-i="${i}"${done[i]?' checked':''}><span><b>${s[0]}</b><br>${s[1]}</span></label>`).join('');return}
+ if(!pick){body.innerHTML='<div class="cards">'+Object.entries(GUIDE).map(([k,g])=>`<button type="button" class="gc" data-k="${k}"><img alt="" crossorigin="anonymous" src="${icon(g.icon)}"><span>${g.name}</span></button>`).join('')+'</div>';return}
+ const g=GUIDE[pick];body.innerHTML=`<button type="button" data-back="1">← All items</button><h3>${g.name}</h3><p>${g.text}</p>${mapFor(pick)}${g.spots.map(s=>`<div class="note"><b>${s[0]}</b><br>${s[1]}</div>`).join('')}`};
+$('guide').querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;pick='';$('guide').querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+body.addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(c){pick=c.dataset.k;draw();return}if(e.target.closest('[data-back]')){pick='';draw()}});
+body.addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;e.target.checked?done[i]=1:delete done[i];keep('guide',done)});
+const btn=document.createElement('button');btn.type='button';btn.id='guidebtn';btn.textContent='Guide';btn.onclick=()=>{tab='items';pick='';$('guide').querySelectorAll('.tabs button').forEach((x,n)=>x.classList.toggle('on',!n));draw();$('guide').showModal()};
+$('more').prepend(btn);
 })();
