@@ -215,3 +215,4 @@ $('more').prepend(btn);
 #cmp .total{text-align:center;font-weight:800;color:#ffe9a3}
 </style>`);})();
 document.head.insertAdjacentHTML('beforeend','<style>header .v4bar #menubtn{order:-1!important}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>#more button{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;padding:0 8px;overflow:hidden}#more svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}header .v4bar #menubtn{grid-area:auto!important;order:-1!important;position:static!important;margin:0!important;height:34px!important;align-self:center}</style>');
